@@ -115,7 +115,18 @@ footer.site{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 8px;
 .modal p{color:var(--muted);line-height:1.65}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,var(--blue),#5b8def);color:#fff;font-weight:700;border-radius:14px;padding:13px 22px;z-index:120;transition:.3s;box-shadow:0 16px 40px rgba(2,8,30,.5);max-width:92vw;text-align:center}
 .toast.show{transform:translateX(-50%)}
-.quest-item{display:flex;gap:14px;align-items:flex-start}
+.quest-item{display:block}
+.quest-head{display:flex;gap:14px;align-items:flex-start}
+.quest-kind{margin-top:10px}
+.quest-form{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+.quest-form .grid{gap:0 16px}
+.quest-check{display:flex;gap:10px;align-items:flex-start;background:#0d1330;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;color:var(--text);font-size:.94rem;line-height:1.5;cursor:pointer}
+.quest-check input{width:auto;margin-top:3px;accent-color:var(--blue)}
+.quest-summary{background:#0d1330;border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-top:14px}
+.quest-summary p{margin-top:5px}
+.quest-summary b{color:var(--text)}
+.intensity-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.intensity-grid{grid-template-columns:1fr}}
 .quest-item .acts{margin-left:auto;display:flex;gap:8px;flex:none}
 .range-row{display:flex;align-items:center;gap:14px}
 .range-row output{font-weight:800;font-size:1.1rem;min-width:34px;text-align:center}
@@ -128,7 +139,7 @@ input[type=range]{padding:0;accent-color:var(--blue)}
   .grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr}
   .hud .pill{font-size:.78rem;padding:5px 9px}
   .logo{font-size:.98rem}
-  .quest-item{flex-direction:column}
+  .quest-head{flex-direction:column}
   .quest-item .acts{margin-left:0}
   .timer-big{font-size:2.4rem}
 }
@@ -263,18 +274,18 @@ const GAMES=[
 {id:"visual",icon:"NV",name:"Negative Visualization",desc:"Bayangkan kemungkinan buruk secara terukur, lalu siapkan cara menghadapinya.",type:"visual"}
 ];
 const QUEST_POOL=[
-{id:"q1",title:"Jeda memeriksa status",desc:"Tidak memeriksa status online seseorang selama 3 jam. Alihkan perhatian ke aktivitasmu sendiri."},
-{id:"q2",title:"Balas setelah tenang",desc:"Bila ada pesan yang membuatmu kesal hari ini, tunggu minimal 30 menit sebelum membalas."},
-{id:"q3",title:"Tanpa kesimpulan",desc:"Satu kali hari ini, tahan kesimpulan tentang maksud orang lain sampai ada bukti nyata."},
-{id:"q4",title:"Sepuluh menit bebas media sosial",desc:"Habiskan 10 menit tanpa membuka media sosial. Jalan kaki, minum air, atau lihat keluar jendela."},
-{id:"q5",title:"Terima satu hal",desc:"Pilih satu hal di luar kendalimu hari ini dan ucapkan dalam hati: ini tidak bisa kuubah, aku fokus pada langkahku."},
-{id:"q6",title:"Mindfulness lima menit",desc:"Lakukan latihan pernapasan 5 menit di Mindfulness Room atau di tempat tenang."},
-{id:"q7",title:"Satu fakta satu dugaan",desc:"Tulis satu fakta dan satu dugaan dari kejadian hari ini, lalu pisahkan keduanya dengan jelas."},
-{id:"q8",title:"Kebaikan kecil",desc:"Lakukan satu kebaikan kecil tanpa mengharap balasan, misalnya membantu atau menyapa dengan tulus."},
-{id:"q9",title:"Batasan sehat",desc:"Katakan tidak atau minta waktu berpikir untuk satu permintaan yang melebihi kapasitasmu."},
-{id:"q10",title:"Gerak tubuh",desc:"Bergerak aktif minimal 15 menit: jalan cepat, peregangan, atau olahraga ringan."},
-{id:"q11",title:"Jurnal singkat",desc:"Isi satu entri CBT Journal tentang pikiran yang paling mengganggu hari ini."},
-{id:"q12",title:"Syukur konkret",desc:"Tulis tiga hal konkret yang berjalan baik hari ini, sekecil apa pun."}
+{id:"q1",kind:"perilaku",title:"Jeda memeriksa status",desc:"Tidak memeriksa status online seseorang selama 3 jam. Alihkan perhatian ke aktivitasmu sendiri."},
+{id:"q2",kind:"perilaku",title:"Balas setelah tenang",desc:"Bila ada pesan yang membuatmu kesal hari ini, tunggu minimal 30 menit sebelum membalas."},
+{id:"q3",kind:"refleksi",title:"Tanpa kesimpulan",desc:"Satu kali hari ini, tahan kesimpulan tentang maksud orang lain sampai ada bukti nyata."},
+{id:"q4",kind:"timer",title:"Sepuluh menit bebas media sosial",desc:"Habiskan 10 menit tanpa membuka media sosial. Jalan kaki, minum air, atau lihat keluar jendela."},
+{id:"q5",kind:"refleksi",title:"Terima satu hal",desc:"Pilih satu hal di luar kendalimu hari ini dan ucapkan dalam hati: ini tidak bisa kuubah, aku fokus pada langkahku."},
+{id:"q6",kind:"timer",title:"Mindfulness lima menit",desc:"Lakukan latihan pernapasan 5 menit di Mindfulness Room atau di tempat tenang."},
+{id:"q7",kind:"fakta",title:"Satu fakta satu dugaan",desc:"Tulis langsung di kartu ini satu fakta dan satu dugaan dari kejadian hari ini, lalu pisahkan keduanya dengan jelas."},
+{id:"q8",kind:"perilaku",title:"Kebaikan kecil",desc:"Lakukan satu kebaikan kecil tanpa mengharap balasan, misalnya membantu atau menyapa dengan tulus."},
+{id:"q9",kind:"perilaku",title:"Batasan sehat",desc:"Katakan tidak atau minta waktu berpikir untuk satu permintaan yang melebihi kapasitasmu."},
+{id:"q10",kind:"perilaku",title:"Gerak tubuh",desc:"Bergerak aktif minimal 15 menit: jalan cepat, peregangan, atau olahraga ringan."},
+{id:"q11",kind:"refleksi",title:"Jurnal singkat",desc:"Tulis langsung di kartu ini tentang pikiran yang paling mengganggu hari ini. Hasilnya tersimpan sebagai Refleksi Harian dan tampil juga di CBT Journal."},
+{id:"q12",kind:"refleksi",title:"Syukur konkret",desc:"Tulis langsung di kartu ini tiga hal konkret yang berjalan baik hari ini, sekecil apa pun."}
 ];
 const DISTORTIONS=["Membaca pikiran","Meramal masa depan","Hitam putih","Generalisasi berlebihan","Labeling","Personalisasi","Penyaringan negatif","Melebih-lebihkan","Alasan emosional","Kata harus dan seharusnya"];
 const ACHIEVEMENTS=[
@@ -297,9 +308,27 @@ const ACHIEVEMENTS=[
 /* ================= STATE ================= */
 const KEY="mentalFortressV1";
 function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function freshState(){return{xp:0,coins:0,done:{},journal:[],history:[],mood:[],daily:{date:"",done:{},skipped:{}},gameXp:{date:"",byGame:{}},streak:{last:"",count:0},stats:{games:0,correct:0,answered:0,breathing:0,silence:0,quests:0},settings:{reduceMotion:false}}}
+function freshState(){return{xp:0,coins:0,done:{},journal:[],reflections:[],questRewarded:{},history:[],mood:[],daily:{date:"",done:{},skipped:{}},gameXp:{date:"",byGame:{}},streak:{last:"",count:0},stats:{games:0,correct:0,answered:0,breathing:0,silence:0,quests:0},settings:{reduceMotion:false}}}
+function normalizeState(p){
+  const base=freshState();const out=Object.assign(base,(p&&typeof p==="object")?p:{});
+  out.done=(out.done&&typeof out.done==="object")?out.done:{};
+  out.journal=Array.isArray(out.journal)?out.journal:[];
+  out.reflections=Array.isArray(out.reflections)?out.reflections.filter(e=>e&&typeof e==="object"):[];
+  out.questRewarded=(out.questRewarded&&typeof out.questRewarded==="object")?out.questRewarded:{};
+  out.history=Array.isArray(out.history)?out.history:[];
+  out.mood=Array.isArray(out.mood)?out.mood:[];
+  out.daily=(out.daily&&typeof out.daily==="object")?out.daily:{date:"",done:{},skipped:{}};
+  out.daily.done=(out.daily.done&&typeof out.daily.done==="object")?out.daily.done:{};
+  out.daily.skipped=(out.daily.skipped&&typeof out.daily.skipped==="object")?out.daily.skipped:{};
+  out.gameXp=(out.gameXp&&typeof out.gameXp==="object")?out.gameXp:{date:"",byGame:{}};
+  out.gameXp.byGame=(out.gameXp.byGame&&typeof out.gameXp.byGame==="object")?out.gameXp.byGame:{};
+  out.streak=(out.streak&&typeof out.streak==="object")?out.streak:{last:"",count:0};
+  out.stats=Object.assign(base.stats,(out.stats&&typeof out.stats==="object")?out.stats:{});
+  out.settings=Object.assign(base.settings,(out.settings&&typeof out.settings==="object")?out.settings:{});
+  return out;
+}
 let S=freshState();
-try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);S=Object.assign(freshState(),p);S.stats=Object.assign(freshState().stats,p.stats||{});S.settings=Object.assign(freshState().settings,p.settings||{})}}catch(e){}
+try{const raw=localStorage.getItem(KEY);if(raw)S=normalizeState(JSON.parse(raw))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function countDone(s){return Object.keys(s.done).length}
@@ -659,6 +688,54 @@ function finishVisual(){
   '<div class="btn-row" style="margin-top:14px"><button class="btn small" onclick="playGame(\'visual\')">Latihan Lain</button><button class="btn small ghost" onclick="go(\'games\')">Semua Mini Game</button></div>';
 }
 /* ================= DAILY QUEST ================= */
+const QUEST_KIND_LABEL={fakta:"Misi menulis",refleksi:"Misi menulis",perilaku:"Misi perilaku",timer:"Misi timer dan mindfulness"};
+const QUEST_FIELDS={
+  q7:[
+    {key:"event",label:"Kejadian hari ini",required:true,rows:2,placeholder:"Contoh: pesan saya dibaca teman, tetapi belum dibalas sampai sore"},
+    {key:"fact",label:"Fakta yang benar-benar terjadi",required:true,rows:2,placeholder:"Contoh: pesan terbaca pukul 14.05 dan belum ada balasan"},
+    {key:"guess",label:"Dugaan atau tafsirku",required:true,rows:2,placeholder:"Contoh: mungkin dia marah atau tidak peduli"},
+    {key:"reaction",label:"Reaksi atau emosi awalku",rows:2,placeholder:"Contoh: cemas, ingin mengirim pesan beruntun"},
+    {key:"alt",label:"Tafsir lain yang lebih realistis",rows:2,placeholder:"Contoh: dia mungkin sibuk, belum ada bukti dia marah"},
+    {key:"action",label:"Tindakan sehat berikutnya",rows:1,placeholder:"Contoh: lanjutkan aktivitas dan sapa lagi besok dengan santai"}
+  ],
+  q3:[
+    {key:"situation",label:"Situasi yang memancing kesimpulan",required:true,rows:2,placeholder:"Contoh: atasan membalas pesan hanya dengan kata oke"},
+    {key:"conclusion",label:"Kesimpulan yang saya tahan",rows:2,placeholder:"Contoh: saya menahan kesimpulan bahwa dia kecewa berat"},
+    {key:"evidence",label:"Bukti nyata yang sudah ada",required:true,rows:2,placeholder:"Contoh: belum ada teguran, tugas tetap diterima"},
+    {key:"alt",label:"Tafsir lain yang lebih realistis",required:true,rows:2,placeholder:"Contoh: dia sedang sibuk dan membalas singkat"},
+    {key:"action",label:"Tindakan sehat berikutnya",rows:1,placeholder:"Contoh: tunggu arahan berikutnya tanpa menebak-nebak"}
+  ],
+  q5:[
+    {key:"thing",label:"Hal di luar kendali yang saya terima",required:true,rows:2,placeholder:"Contoh: hujan membuat rencana sore berubah"},
+    {key:"reaction",label:"Reaksi atau emosi awalku",rows:2,placeholder:"Contoh: kecewa dan kesal"},
+    {key:"lesson",label:"Pelajaran atau pengingat untuk diriku",rows:2,placeholder:"Contoh: kecewa boleh, tetapi cuaca tidak bisa saya atur"},
+    {key:"action",label:"Langkah yang masih bisa saya kendalikan",required:true,rows:1,placeholder:"Contoh: menyusun rencana pengganti di rumah"}
+  ],
+  q11:[
+    {key:"trigger",label:"Pemicu, apa yang terjadi?",required:true,rows:2,placeholder:"Contoh: teman tidak membalas chat seharian"},
+    {key:"thought",label:"Pikiran yang paling mengganggu",required:true,rows:2,placeholder:"Contoh: dia pasti sudah tidak peduli"},
+    {key:"evidence",label:"Bukti yang mendukung dan menentang",rows:2,placeholder:"Contoh: belum dibalas, tetapi kemarin dia masih menyapa"},
+    {key:"alt",label:"Tafsiran yang lebih realistis",required:true,rows:2,placeholder:"Contoh: dia mungkin sibuk, satu hari belum berarti apa-apa"},
+    {key:"action",label:"Tindakan sehat berikutnya",rows:1,placeholder:"Contoh: lanjutkan aktivitas, sapa lagi besok"}
+  ],
+  q12:[
+    {key:"good1",label:"Hal baik pertama",required:true,rows:1,placeholder:"Contoh: sarapan terasa enak"},
+    {key:"good2",label:"Hal baik kedua",required:true,rows:1,placeholder:"Contoh: satu tugas selesai"},
+    {key:"good3",label:"Hal baik ketiga",required:true,rows:1,placeholder:"Contoh: sempat jalan sore sebentar"},
+    {key:"lesson",label:"Apa yang saya pelajari dari hari ini?",rows:2,placeholder:"Contoh: hal kecil tetap berarti saat hari terasa berat"}
+  ]
+};
+const QUEST_CHECKS={
+  q1:["Saya menentukan jam mulai dan berkomitmen tidak memeriksa status online orang itu","Saya mengalihkan perhatian ke aktivitas sendiri saat dorongan memeriksa muncul","Saya menyelesaikan jeda 3 jam, atau mencatat sejauh mana saya bertahan"],
+  q2:["Saya berhenti sebelum membalas saat emosi masih tinggi","Saya menunggu minimal 30 menit","Saya membalas dengan lebih tenang, atau memutuskan balasan belum perlu dikirim"],
+  q8:["Saya melakukan satu kebaikan kecil hari ini","Saya melakukannya tanpa menuntut balasan"],
+  q9:["Saya mengenali permintaan yang melebihi kapasitas saya","Saya mengatakan tidak atau meminta waktu berpikir dengan sopan"],
+  q10:["Saya bergerak aktif minimal 15 menit","Saya memperhatikan kondisi tubuh setelah bergerak"],
+  q4:["Saya menjauh dari media sosial selama 10 menit","Saya memakai waktu itu untuk jalan, minum air, atau melihat keluar"],
+  q6:["Saya membuka Mindfulness Room atau duduk di tempat tenang","Saya menyelesaikan latihan pernapasan sekitar 5 menit"]
+};
+let openQuestForm=null;
+let openReflectionEdit=null;
 function todayQuests(){
   const t=todayStr();
   if(S.daily.date!==t){S.daily={date:t,done:{},skipped:{}};save()}
@@ -667,32 +744,208 @@ function todayQuests(){
   while(picked.length<3){seed=(seed*9301+49297)%233280;picked.push(pool.splice(seed%pool.length,1)[0])}
   return picked;
 }
+function questFields(q){
+  if(QUEST_FIELDS[q.id])return QUEST_FIELDS[q.id];
+  if(q.kind==="timer")return[
+    {key:"duration",label:"Durasi yang benar-benar saya lakukan",required:true,rows:1,placeholder:"Contoh: 10 menit penuh, atau 7 menit lalu berhenti"},
+    {key:"reflection",label:"Refleksi singkat setelah latihan",required:true,rows:2,placeholder:"Contoh: pikiran masih ramai di awal, lalu badan terasa lebih ringan"},
+    {key:"action",label:"Tindakan sehat berikutnya",rows:1,placeholder:"Contoh: ulangi besok pada jam yang sama"}
+  ];
+  return[
+    {key:"reflection",label:"Refleksi singkat setelah melakukannya",required:true,rows:2,placeholder:"Contoh: awalnya sulit, tetapi setelah mulai terasa lebih ringan"},
+    {key:"reaction",label:"Reaksi atau emosi awalku",rows:2,placeholder:"Contoh: gelisah dan ingin menyerah di tengah"},
+    {key:"lesson",label:"Pelajaran yang saya dapat",rows:2,placeholder:"Contoh: dorongan itu naik lalu turun sendiri"},
+    {key:"action",label:"Tindakan sehat berikutnya",rows:1,placeholder:"Contoh: ulangi dengan durasi yang sama besok"}
+  ];
+}
+function reflectionById(id){return S.reflections.find(e=>e.id===id)||null}
+function reflectionForQuest(date,questId){
+  return S.reflections.find(e=>e.date===date&&e.questId===questId)||null;
+}
+function questSummaryHtml(entry){
+  if(!entry)return "";
+  const q=QUEST_POOL.find(x=>x.id===entry.questId)||{id:entry.questId,kind:entry.kind||"refleksi"};
+  const fields=questFields(q);
+  let rows=fields.filter(f=>entry.fields&&entry.fields[f.key]).map(f=>'<p><b>'+esc(f.label)+':</b> '+esc(entry.fields[f.key])+'</p>').join("");
+  if(entry.checks&&entry.checks.length)rows+='<p><b>Checklist:</b> '+entry.checks.length+' langkah ditandai selesai</p>';
+  if(entry.before||entry.after)rows+='<p><b>Intensitas emosi:</b> '+esc(entry.before||"-")+' menjadi '+esc(entry.after||"-")+' dari 10</p>';
+  return '<div class="quest-summary"><p><b>Refleksi Harian tersimpan</b> · '+esc(entry.date)+'</p>'+rows+'</div>';
+}
+function questFormHtml(q,entry,context){
+  const prefix=context+"-"+q.id;
+  const vals=(entry&&entry.fields)||{};
+  const checks=QUEST_CHECKS[q.id]||[];
+  const checked=(entry&&entry.checks)||[];
+  const before=entry&&entry.before?entry.before:6;
+  const after=entry&&entry.after?entry.after:4;
+  let html='<div class="quest-form" id="form-'+prefix+'">';
+  if(q.kind==="timer"){
+    html+='<div class="notice">Gunakan timer yang sudah ada di aplikasi bila membantu, lalu kembali ke kartu ini untuk mencatat refleksinya.</div>'+
+    '<div class="btn-row" style="margin-top:14px"><button class="btn small ghost" onclick="go(\'mindful\')">Buka Mindfulness Room</button>'+
+    '<button class="btn small ghost" onclick="playGame(\'breathing\')">Timer Pernapasan</button></div>';
+  }
+  if(checks.length){
+    html+='<label>Checklist proses</label>'+checks.map((c,i)=>
+      '<label class="quest-check"><input type="checkbox" class="qf-check-'+prefix+'" value="'+esc(c)+'" '+(checked.includes(c)?"checked":"")+'> <span>'+esc(c)+'</span></label>').join("");
+  }
+  html+=questFields(q).map(f=>
+    '<label for="qf-'+prefix+'-'+f.key+'">'+esc(f.label)+(f.required?" *":"")+'</label>'+
+    '<textarea id="qf-'+prefix+'-'+f.key+'" rows="'+(f.rows||2)+'" placeholder="'+esc(f.placeholder||"")+'">'+esc(vals[f.key]||"")+'</textarea>'
+  ).join("");
+  html+='<div class="intensity-grid">'+
+    '<div><label for="qf-'+prefix+'-before">Intensitas emosi sebelum: <b id="qf-'+prefix+'-before-out">'+before+'</b> dari 10</label>'+
+    '<input type="range" id="qf-'+prefix+'-before" min="1" max="10" value="'+before+'" oninput="document.getElementById(\'qf-'+prefix+'-before-out\').textContent=this.value"></div>'+
+    '<div><label for="qf-'+prefix+'-after">Intensitas emosi sesudah: <b id="qf-'+prefix+'-after-out">'+after+'</b> dari 10</label>'+
+    '<input type="range" id="qf-'+prefix+'-after" min="1" max="10" value="'+after+'" oninput="document.getElementById(\'qf-'+prefix+'-after-out\').textContent=this.value"></div></div>';
+  html+='<div class="btn-row" style="margin-top:20px">'+
+    '<button class="btn small" onclick="saveQuestReflection(\''+q.id+'\',\''+(entry?entry.id:"")+'\',\''+context+'\')">'+(entry?"Simpan Perubahan":"Simpan Refleksi dan Selesaikan Misi")+'</button>'+
+    '<button class="btn small ghost" onclick="closeQuestForm(\''+context+'\')">Tutup</button></div>'+
+    '<div class="feedback" id="qf-'+prefix+'-fb"></div></div>';
+  return html;
+}
+function toggleQuestForm(id){
+  openQuestForm=(openQuestForm===id?null:id);
+  VIEWS.quest();
+  if(openQuestForm){
+    const el=document.getElementById("form-quest-"+id);
+    if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+}
+function closeQuestForm(context){
+  if(context==="journal"){openReflectionEdit=null;VIEWS.journal()}
+  else{openQuestForm=null;VIEWS.quest()}
+}
 VIEWS.quest=function(){
   const quests=todayQuests();
   const doneN=quests.filter(q=>S.daily.done[q.id]).length;
-  view.innerHTML='<div class="page-head"><h2>Daily Quest</h2><p>Tiga misi fleksibel untuk hari ini, berganti besok. Selesaikan untuk 15 XP dan 3 koin per misi. Melewati misi tidak dihukum; hidup kadang memang padat.</p></div>'+
-  '<div class="card" style="margin-bottom:16px"><div class="stat-num">'+doneN+' / '+quests.length+'</div><div class="stat-lab">Misi selesai hari ini · streak latihan '+S.streak.count+' hari</div><div class="bar"><i style="width:'+(doneN/quests.length*100)+'%"></i></div></div>'+
+  view.innerHTML='<div class="page-head"><h2>Daily Quest</h2><p>Tiga misi fleksibel untuk hari ini, berganti besok. Misi menulis dikerjakan langsung di kartu misi dan tersimpan sebagai Refleksi Harian. Selesaikan untuk 15 XP dan 3 koin per misi. Melewati misi tidak dihukum; hidup kadang memang padat.</p></div>'+
+  '<div class="card" style="margin-bottom:16px"><div class="stat-num">'+doneN+' / '+quests.length+'</div><div class="stat-lab">Misi selesai hari ini · streak latihan '+S.streak.count+' hari · '+S.reflections.length+' Refleksi Harian tersimpan</div><div class="bar"><i style="width:'+(doneN/quests.length*100)+'%"></i></div></div>'+
   '<div class="grid">'+quests.map(q=>{
     const done=S.daily.done[q.id],skip=S.daily.skipped[q.id];
-    return '<div class="card quest-item"><div><h3>'+(done?"Selesai: ":skip?"Dilewati: ":"Misi: ")+esc(q.title)+'</h3><p>'+esc(q.desc)+'</p>'+
-    (done?'<span class="tag ok" style="margin-top:10px">Selesai · +15 XP · +3 koin</span>':skip?'<span class="tag muted-tag" style="margin-top:10px">Dilewati hari ini, tanpa hukuman</span>':"")+
-    '</div>'+(!done&&!skip?'<div class="acts"><button class="btn small" onclick="completeQuest(\''+q.id+'\')">Selesai</button><button class="btn small ghost" onclick="skipQuest(\''+q.id+'\')">Lewati</button></div>':"")+
+    const entry=reflectionForQuest(S.daily.date,q.id);
+    const open=openQuestForm===q.id;
+    let acts="";
+    if(done){
+      acts='<div class="acts"><button class="btn small ghost" onclick="toggleQuestForm(\''+q.id+'\')">'+(entry?(open?"Tutup":"Lihat atau Ubah Refleksi"):(open?"Tutup":"Tambah Refleksi"))+'</button></div>';
+    }else if(skip){
+      acts='<div class="acts"><button class="btn small ghost" onclick="unskipQuest(\''+q.id+'\')">Kerjakan Lagi</button></div>';
+    }else{
+      acts='<div class="acts"><button class="btn small" onclick="toggleQuestForm(\''+q.id+'\')">'+(open?"Tutup Form":(q.kind==="perilaku"||q.kind==="timer"?"Mulai dan Catat":"Tulis di Sini"))+'</button>'+
+      '<button class="btn small ghost" onclick="skipQuest(\''+q.id+'\')">Lewati</button></div>';
+    }
+    return '<div class="card quest-item"><div class="quest-head"><div><h3>'+(done?"Selesai: ":skip?"Dilewati: ":"Misi: ")+esc(q.title)+'</h3><p>'+esc(q.desc)+'</p>'+
+    '<span class="tag quest-kind">'+esc(QUEST_KIND_LABEL[q.kind]||"Misi harian")+'</span> '+
+    (done?'<span class="tag ok quest-kind">Selesai · +15 XP · +3 koin</span>':skip?'<span class="tag muted-tag quest-kind">Dilewati hari ini, tanpa hukuman</span>':"")+
+    '</div>'+acts+'</div>'+
+    (done&&entry&&!open?questSummaryHtml(entry):"")+
+    (done&&!entry&&!open?'<div class="quest-summary"><p>Misi ini selesai sebelum fitur Refleksi Harian ada. Kamu bisa menambahkan refleksinya sekarang tanpa XP tambahan.</p></div>':"")+
+    (open?questFormHtml(q,entry,"quest"):"")+
+    (entry?'<div class="btn-row" style="margin-top:14px"><button class="btn small ghost" onclick="go(\'journal\')">Lihat di CBT Journal</button><button class="btn small ghost" onclick="deleteReflection(\''+entry.id+'\',\'quest\')">Hapus Refleksi</button></div>':"")+
     '</div>';
   }).join("")+'</div>'+
-  '<div class="notice" style="margin-top:18px">Misi yang terasa terlalu berat hari ini boleh dilewati. Konsistensi jangka panjang lebih penting daripada kesempurnaan satu hari.</div>'+footerNote();
+  '<div class="notice" style="margin-top:18px">Misi yang terasa terlalu berat hari ini boleh dilewati tanpa menulis apa pun. Konsistensi jangka panjang lebih penting daripada kesempurnaan satu hari.</div>'+footerNote();
 };
+function saveQuestReflection(questId,entryId,context){
+  const q=QUEST_POOL.find(x=>x.id===questId);
+  if(!q)return;
+  const prefix=context+"-"+questId;
+  const fb=document.getElementById("qf-"+prefix+"-fb");
+  const fields={};let missing=[];
+  questFields(q).forEach(f=>{
+    const el=document.getElementById("qf-"+prefix+"-"+f.key);
+    fields[f.key]=el?el.value.trim():"";
+    if(f.required&&!fields[f.key])missing.push(f.label);
+  });
+  const checks=Array.from(document.querySelectorAll(".qf-check-"+prefix+":checked")).map(el=>el.value);
+  const checkTotal=(QUEST_CHECKS[questId]||[]).length;
+  if(checkTotal&&checks.length===0)missing.push("minimal satu checklist proses");
+  if(missing.length){
+    if(fb){fb.className="feedback show learn";fb.innerHTML="<b>Belum lengkap.</b> Isi dulu: "+esc(missing.join(", "))+". Kolom bertanda bintang adalah inti latihannya."}
+    return;
+  }
+  const before=+document.getElementById("qf-"+prefix+"-before").value;
+  const after=+document.getElementById("qf-"+prefix+"-after").value;
+  const now=new Date().toISOString();
+  let entry=entryId?reflectionById(entryId):reflectionForQuest(todayStr(),questId);
+  const isNewEntry=!entry;
+  if(entry){
+    entry.fields=fields;entry.checks=checks;entry.before=before;entry.after=after;entry.updatedAt=now;
+  }else{
+    entry={id:"ref-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),date:todayStr(),questId:questId,title:q.title,kind:q.kind,fields:fields,checks:checks,before:before,after:after,createdAt:now,updatedAt:now};
+    S.reflections.unshift(entry);
+  }
+  const today=todayStr();
+  const rewardKey=today+"|"+questId;
+  const alreadyDoneToday=(S.daily.date===today&&!!S.daily.done[questId]);
+  let rewarded=false;
+  if(entry.date===today){
+    if(S.daily.date!==today)S.daily={date:today,done:{},skipped:{}};
+    S.daily.done[questId]={reflectionId:entry.id,completedAt:now};
+    delete S.daily.skipped[questId];
+    if(!alreadyDoneToday)S.stats.quests++;
+    if(!S.questRewarded[rewardKey]){
+      S.questRewarded[rewardKey]=true;
+      rewarded=true;
+    }
+  }
+  if(rewarded){
+    award(15,3,"Daily Quest selesai: "+q.title);
+    toast("Refleksi tersimpan. Misi selesai, +15 XP dan +3 koin.");
+  }else{
+    touchStreak();
+    if(isNewEntry)addHistory("Refleksi Harian disimpan: "+q.title);
+    save();renderHud();
+    toast(isNewEntry?"Refleksi tersimpan.":"Perubahan refleksi tersimpan, tanpa XP tambahan.");
+  }
+  if(context==="journal"){openReflectionEdit=null;VIEWS.journal()}
+  else{openQuestForm=null;VIEWS.quest()}
+}
 function completeQuest(id){
-  if(S.daily.done[id])return;
-  S.daily.done[id]=true;S.stats.quests++;
-  const q=QUEST_POOL.find(x=>x.id===id);
-  award(15,3,"Daily Quest selesai: "+(q?q.title:id));
-  toast("Misi selesai. +15 XP · +3 koin");
-  VIEWS.quest();
+  toggleQuestForm(id);
 }
 function skipQuest(id){
-  S.daily.skipped[id]=true;save();
+  if(S.daily.done[id])return;
+  S.daily.skipped[id]=true;openQuestForm=null;save();
   toast("Misi dilewati. Tidak apa-apa, besok ada misi baru.");
   VIEWS.quest();
+}
+function unskipQuest(id){
+  delete S.daily.skipped[id];save();VIEWS.quest();
+}
+function deleteReflection(id,context){
+  const entry=reflectionById(id);
+  if(!entry)return;
+  showModal("Hapus Refleksi Harian ini?","Isi refleksi akan dihapus dari perangkat ini. XP dan koin yang sudah didapat tidak ditarik, dan mengerjakan ulang misi yang sama hari ini tidak memberi XP lagi.",[
+    {label:"Ya, Hapus",cls:"danger",fn:()=>{
+      S.reflections=S.reflections.filter(e=>e.id!==id);
+      if(S.daily.date===entry.date&&S.daily.done[entry.questId]){
+        delete S.daily.done[entry.questId];
+        S.stats.quests=Math.max(0,S.stats.quests-1);
+      }
+      openQuestForm=null;openReflectionEdit=null;
+      save();closeModal();
+      if(context==="journal")VIEWS.journal();else VIEWS.quest();
+      toast("Refleksi dihapus.");
+    }},
+    {label:"Batal",cls:"ghost",fn:closeModal}
+  ]);
+}
+function toggleReflectionEdit(id){
+  openReflectionEdit=(openReflectionEdit===id?null:id);
+  VIEWS.journal();
+}
+function reflectionsHtml(){
+  if(!S.reflections.length)return '<div class="card"><p>Belum ada Refleksi Harian. Selesaikan misi menulis, perilaku, atau timer di Daily Quest dan hasilnya akan tampil di sini.</p></div>';
+  return '<div class="grid">'+S.reflections.map(entry=>{
+    const q=QUEST_POOL.find(x=>x.id===entry.questId)||{id:entry.questId,kind:entry.kind||"refleksi",title:entry.title||"Refleksi Harian"};
+    const open=openReflectionEdit===entry.id;
+    return '<div class="journal-item"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+esc(entry.title||q.title)+'</b><span style="color:var(--muted);font-size:.85rem">'+esc(entry.date)+'</span></div>'+
+    '<span class="tag quest-kind">'+esc(QUEST_KIND_LABEL[entry.kind||q.kind]||"Refleksi Harian")+'</span>'+
+    questSummaryHtml(entry)+
+    (open?questFormHtml(q,entry,"journal"):"")+
+    '<div class="btn-row" style="margin-top:14px"><button class="btn small ghost" onclick="toggleReflectionEdit(\''+entry.id+'\')">'+(open?"Tutup":"Lihat atau Ubah")+'</button>'+
+    '<button class="btn small ghost" onclick="deleteReflection(\''+entry.id+'\',\'journal\')">Hapus Refleksi</button></div></div>';
+  }).join("")+'</div>';
 }
 /* ================= CBT JOURNAL ================= */
 VIEWS.journal=function(){
@@ -721,6 +974,9 @@ VIEWS.journal=function(){
     (e.action?'<p><b>Tindakan sehat:</b> '+esc(e.action)+'</p>':"")+
     '<button class="btn small ghost" style="margin-top:12px" onclick="deleteJournal('+i+')">Hapus Entri</button></div>').join("")+'</div>'
     :'<div class="card"><p>Belum ada entri. Entri pertamamu memberi 10 XP dan 2 koin.</p></div>')+
+  '<h3 style="margin:34px 0 8px">Refleksi Harian ('+S.reflections.length+')</h3>'+
+  '<p style="color:var(--muted);line-height:1.6;margin-bottom:14px">Hasil misi Daily Quest yang kamu tulis langsung di website. Entri bisa dilihat, diubah, dan dihapus. Mengubah entri tidak memberi XP lagi.</p>'+
+  reflectionsHtml()+
   footerNote();
 };
 function saveJournal(){
@@ -767,8 +1023,9 @@ VIEWS.stats=function(){
   '<div class="grid c2" style="margin-top:16px">'+
   '<div class="card"><h3>Perkembangan emosi</h3>'+
   '<p>Rata-rata cek emosi: <b style="color:var(--text)">'+moodAvg+' dari 5</b> ('+S.mood.length+' hari tercatat)</p>'+
+  '<p style="margin-top:8px">Refleksi Harian tersimpan: <b style="color:var(--text)">'+S.reflections.length+' entri</b></p>'+
   '<p style="margin-top:8px">Intensitas emosi di jurnal: rata-rata <b style="color:var(--text)">'+intBefore+'</b> sebelum menulis menjadi <b style="color:var(--text)">'+intAfter+'</b> sesudahnya ('+S.journal.length+' entri)</p>'+
-  '<p style="margin-top:8px">Sesi pernapasan selesai: '+S.stats.breathing+' · Silence Challenge: '+S.stats.silence+' · Daily Quest: '+S.stats.quests+' · Mini game dimainkan: '+S.stats.games+' kali</p></div>'+
+  '<p style="margin-top:8px">Sesi pernapasan selesai: '+S.stats.breathing+' · Silence Challenge: '+S.stats.silence+' · Daily Quest: '+S.stats.quests+' · Refleksi Harian: '+S.reflections.length+' · Mini game dimainkan: '+S.stats.games+' kali</p></div>'+
   '<div class="card"><h3>Progres per level</h3>'+LEVELS.map((L,i)=>{
     const d=levelDone(S,i);
     return '<p style="margin-top:9px;font-size:.92rem">Level '+(i+1)+' '+esc(L.name)+' <span style="float:right">'+d+'/5</span></p><div class="bar"><i style="width:'+(d*20)+'%"></i></div>';
@@ -808,7 +1065,7 @@ function importProgress(input){
     try{
       const p=JSON.parse(reader.result);
       if(typeof p.xp!=="number"||typeof p.done!=="object")throw new Error("format");
-      S=Object.assign(freshState(),p);save();renderHud();
+      S=normalizeState(p);save();renderHud();
       toast("Progres berhasil diimpor.");
       go("dashboard");
     }catch(e){
