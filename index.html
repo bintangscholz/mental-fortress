@@ -401,7 +401,7 @@ VIEWS.landing=function(){
   '</div></section>'+
   '<div class="grid c3">'+
   '<div class="card"><h3>8 Level Campaign</h3><p>Dari The Observer sampai The Inner Fortress, masing-masing 5 tantangan interaktif dengan penjelasan psikologis.</p></div>'+
-  '<div class="card"><h3>10 Mini Game</h3><p>Fact or Assumption, Control or Let Go, Silence Challenge, pernapasan mindfulness, dan lainnya. Bank lokal 246 soal dan prompt. Soal yang sudah terjawab tidak dimunculkan lagi.</p></div>'+
+  '<div class="card"><h3>10 Mini Game</h3><p>Fact or Assumption, Control or Let Go, Silence Challenge, pernapasan mindfulness, dan lainnya. Ada 246 soal dan latihan. Soal yang sudah terjawab tidak dimunculkan lagi.</p></div>'+
   '<div class="card"><h3>Jurnal CBT</h3><p>Catat pemicu, uji bukti pikiran negatif, dan susun interpretasi yang lebih realistis. Tersimpan aman di browsermu.</p></div>'+
   '</div>'+
   '<div class="notice" style="margin-top:22px">Latihan ini mengajarkan ketahanan, bukan sikap cuek. Emosi tetap diakui, masalah serius tetap ditangani, dan meminta bantuan tetap dianggap kekuatan.</div>'+
@@ -501,12 +501,14 @@ function bankRecord(g){
 }
 function bankRemaining(g){return bankItems(g).length-bankRecord(g).answered.length}
 function bankComplete(g){return bankItems(g).length>0&&bankRemaining(g)<=0}
-function bankProgressText(g){const rec=bankRecord(g),total=bankItems(g).length,left=total-rec.answered.length;return left<=0?("Bank selesai: "+total+" dari "+total+" sudah terjawab"):("Terjawab "+rec.answered.length+" dari "+total+" · sisa "+left+" belum terjawab")}
+function isPracticeGame(g){return g.type==="silence"||g.type==="breathing"||g.type==="visual"}
+function bankProgressText(g){const rec=bankRecord(g),total=bankItems(g).length,left=total-rec.answered.length;if(isPracticeGame(g))return left<=0?("Semua "+total+" latihan sudah selesai"):("Selesai "+rec.answered.length+" dari "+total+" · sisa "+left+" latihan");return left<=0?("Semua "+total+" soal sudah terjawab"):("Terjawab "+rec.answered.length+" dari "+total+" · sisa "+left+" belum terjawab")}
+function resetBankLabel(g){return isPracticeGame(g)?"Ulangi Semua Latihan":"Ulangi Semua Soal"}
 function bankProgressPct(g){const total=bankItems(g).length;return total?Math.round(bankRecord(g).answered.length/total*100):0}
 function markBankAnswered(g,idx){const rec=bankRecord(g);if(!rec.answered.includes(idx)){rec.answered.push(idx);save()}}
 function resetBank(g){
   const rec=bankRecord(g);rec.cycle++;rec.answered=[];save();
-  toast("Bank soal "+g.name+" diulang dari awal atas pilihanmu.");
+  toast((isPracticeGame(g)?"Semua latihan ":"Semua soal ")+g.name+" diulang dari awal atas pilihanmu.");
   playGame(g.id);
 }
 function pickBankSession(g,count,exclude){
@@ -514,12 +516,12 @@ function pickBankSession(g,count,exclude){
   let available=[];for(let i=0;i<total;i++)if(!rec.answered.includes(i)&&!ex.has(i))available.push(i);
   return{indices:shuffle(available).slice(0,count),available:available.length};
 }
-function promptProgressHtml(g){return '<p style="margin-top:10px;font-size:.9rem">Bank prompt: <b style="color:var(--blue-soft)">'+bankProgressText(g)+'</b>. Prompt yang sudah selesai tidak dimunculkan lagi.</p>'}
+function exerciseProgressHtml(g){return '<p style="margin-top:10px;font-size:.9rem">Kemajuan latihan: <b style="color:var(--blue-soft)">'+bankProgressText(g)+'</b>. Latihan yang sudah selesai tidak dimunculkan lagi.</p>'}
 function bankCompleteView(g){
   page="games";renderNav();stopTimers();window.scrollTo({top:0});
-  view.innerHTML='<div class="page-head"><span class="tag">'+esc(g.name)+'</span><h2 style="margin-top:12px">Bank prompt selesai</h2><p>Semua '+bankItems(g).length+' prompt di game ini sudah kamu selesaikan. Prompt lama tidak akan dimunculkan lagi kecuali kamu sendiri memilih mengulang banknya.</p></div>'+
+  view.innerHTML='<div class="page-head"><span class="tag">'+esc(g.name)+'</span><h2 style="margin-top:12px">Semua latihan selesai</h2><p>Semua '+bankItems(g).length+' latihan di game ini sudah kamu selesaikan. Latihan lama tidak akan dimunculkan lagi kecuali kamu sendiri memilih mengulang semuanya.</p></div>'+
   '<div class="card"><div class="stat-num">'+bankItems(g).length+' / '+bankItems(g).length+'</div><div class="stat-lab">'+bankProgressText(g)+'</div>'+
-  '<div class="btn-row" style="margin-top:18px"><button class="btn small" onclick="resetBank(GAMES.find(x=>x.id===\''+g.id+'\'))">Ulangi Bank Soal</button><button class="btn small ghost" onclick="go(\'games\')">Semua Mini Game</button></div></div>'+footerNote();
+  '<div class="btn-row" style="margin-top:18px"><button class="btn small" onclick="resetBank(GAMES.find(x=>x.id===\''+g.id+'\'))">'+resetBankLabel(g)+'</button><button class="btn small ghost" onclick="go(\'games\')">Semua Mini Game</button></div></div>'+footerNote();
 }
 function pickBankPrompt(g,excludeIdx){
   const total=bankItems(g).length,rec=bankRecord(g);
@@ -529,14 +531,14 @@ function pickBankPrompt(g,excludeIdx){
   return{idx,prompt:bankItems(g)[idx]};
 }
 VIEWS.games=function(){
-  view.innerHTML='<div class="page-head"><h2>Mini Games</h2><p>Sepuluh permainan singkat dengan bank soal lokal yang besar dan sistem anti pengulangan. Soal yang sudah terjawab dikeluarkan dari antrean dan tidak dimunculkan lagi, tanpa perlu API atau koneksi ke server. Jawaban benar memberi 5 XP dan 1 koin, maksimal 25 XP per game per hari agar latihan tetap seimbang.</p></div>'+
+  view.innerHTML='<div class="page-head"><h2>Mini Games</h2><p>Sepuluh permainan singkat dengan banyak soal dan latihan yang tidak berulang. Soal yang sudah terjawab dan latihan yang sudah selesai tidak dimunculkan lagi. Jawaban benar memberi 5 XP dan 1 koin, maksimal 25 XP per game per hari agar latihan tetap seimbang.</p></div>'+
   '<div class="search-box"><input type="search" id="gameSearch" placeholder="Cari mini game, misalnya napas atau fakta..." aria-label="Cari mini game"></div>'+
   '<div class="grid c3" id="gameGrid"></div>'+footerNote();
   const render=q=>{
     const list=GAMES.filter(g=>(g.name+" "+g.desc).toLowerCase().includes(q.toLowerCase()));
     document.getElementById("gameGrid").innerHTML=list.length?list.map(g=>
       '<div class="card game-card"><div class="game-icon">'+g.icon+'</div><h3>'+esc(g.name)+'</h3><p>'+esc(g.desc)+'</p><p style="margin-top:10px;font-size:.88rem"><b style="color:var(--blue-soft)">'+bankProgressText(g)+'</b></p><div class="bar"><i style="width:'+bankProgressPct(g)+'%"></i></div>'+
-      (bankComplete(g)?'<button class="btn small" onclick="resetBank(GAMES.find(x=>x.id===\''+g.id+'\'))">Ulangi Bank Soal</button>':'<button class="btn small" onclick="playGame(\''+g.id+'\')">Main</button>')+'</div>').join("")
+      (bankComplete(g)?'<button class="btn small" onclick="resetBank(GAMES.find(x=>x.id===\''+g.id+'\'))">'+resetBankLabel(g)+'</button>':'<button class="btn small" onclick="playGame(\''+g.id+'\')">Main</button>')+'</div>').join("")
       :'<div class="card"><h3>Tidak ditemukan</h3><p>Coba kata kunci lain, misalnya fakta, kendali, marah, atau napas.</p></div>';
   };
   render("");
@@ -574,15 +576,15 @@ function reshuffleSession(){if(session)playGame(session.g.id,true)}
 function renderRound(){
   const{g,items,idx,score}=session;
   if(!items.length&&bankComplete(g)){
-    view.innerHTML='<div class="page-head"><span class="tag">'+esc(g.name)+'</span><h2 style="margin-top:12px">Bank soal selesai</h2><p>Semua '+bankItems(g).length+' soal di game ini sudah kamu jawab. Soal lama tidak akan dimunculkan lagi kecuali kamu sendiri memilih mengulang banknya.</p></div>'+
+    view.innerHTML='<div class="page-head"><span class="tag">'+esc(g.name)+'</span><h2 style="margin-top:12px">Semua soal selesai</h2><p>Semua '+bankItems(g).length+' soal di game ini sudah kamu jawab. Soal lama tidak akan dimunculkan lagi kecuali kamu sendiri memilih mengulang semuanya.</p></div>'+
     '<div class="card"><div class="stat-num">'+bankItems(g).length+' / '+bankItems(g).length+'</div><div class="stat-lab">'+bankProgressText(g)+'</div>'+
-    '<div class="btn-row" style="margin-top:18px"><button class="btn small" onclick="resetBank(session.g)">Ulangi Bank Soal</button><button class="btn small ghost" onclick="go(\'games\')">Semua Mini Game</button></div></div>'+footerNote();
+    '<div class="btn-row" style="margin-top:18px"><button class="btn small" onclick="resetBank(session.g)">Ulangi Semua Soal</button><button class="btn small ghost" onclick="go(\'games\')">Semua Mini Game</button></div></div>'+footerNote();
     return;
   }
   if(idx>=items.length){
     view.innerHTML='<div class="page-head"><span class="tag">'+esc(g.name)+'</span><h2 style="margin-top:12px">Sesi selesai</h2><p>Kamu menjawab benar '+score+' dari '+items.length+' soal. '+(score>=4?"Pikiranmu sedang jernih, pertahankan.":score>=2?"Progres yang nyata. Setiap sesi melatih otot mentalmu.":"Tidak apa-apa, sesi berikutnya adalah kesempatan baru. Yang penting kamu berlatih.")+'</p></div>'+
-    '<div class="card"><div class="stat-num">'+score+' / '+items.length+'</div><div class="stat-lab">Skor sesi ini · XP game ini hari ini: '+gameXpToday(g.id)+' dari 25</div><p style="margin-top:10px">Bank soal: <b style="color:var(--blue-soft)">'+bankProgressText(g)+'</b>. Soal yang sudah terjawab tidak akan dimunculkan lagi.</p>'+
-    '<div class="btn-row" style="margin-top:18px">'+(bankComplete(g)?'<button class="btn small" onclick="resetBank(session.g)">Ulangi Bank Soal</button>':'<button class="btn small" onclick="playGame(\''+g.id+'\')">Sesi Soal Baru</button>')+'<button class="btn small ghost" onclick="go(\'games\')">Semua Mini Game</button></div></div>'+footerNote();
+    '<div class="card"><div class="stat-num">'+score+' / '+items.length+'</div><div class="stat-lab">Skor sesi ini · XP game ini hari ini: '+gameXpToday(g.id)+' dari 25</div><p style="margin-top:10px">Kemajuan soal: <b style="color:var(--blue-soft)">'+bankProgressText(g)+'</b>. Soal yang sudah terjawab tidak akan dimunculkan lagi.</p>'+
+    '<div class="btn-row" style="margin-top:18px">'+(bankComplete(g)?'<button class="btn small" onclick="resetBank(session.g)">Ulangi Semua Soal</button>':'<button class="btn small" onclick="playGame(\''+g.id+'\')">Sesi Soal Baru</button>')+'<button class="btn small ghost" onclick="go(\'games\')">Semua Mini Game</button></div></div>'+footerNote();
     addHistory("Mini game "+g.name+": skor "+score+"/"+items.length);save();
     return;
   }
@@ -595,7 +597,7 @@ function renderRound(){
     session.order=shuffle(it[1].map((o,k)=>({o,k})));
     optsHtml='<div class="options">'+session.order.map((x,pos)=>'<button class="option" onclick="answerRound('+pos+')">'+esc(x.o)+'</button>').join("")+'</div>';
   }
-  view.innerHTML='<div class="page-head"><span class="tag">'+g.icon+' '+esc(g.name)+'</span><h2 style="margin-top:12px">Soal '+(idx+1)+' dari '+items.length+'</h2><p>Skor sementara: '+score+' benar · Bank soal: '+bankProgressText(g)+'</p><div class="bar" style="max-width:420px"><i style="width:'+(idx/items.length*100)+'%"></i></div></div>'+
+  view.innerHTML='<div class="page-head"><span class="tag">'+g.icon+' '+esc(g.name)+'</span><h2 style="margin-top:12px">Soal '+(idx+1)+' dari '+items.length+'</h2><p>Skor sementara: '+score+' benar · Kemajuan soal: '+bankProgressText(g)+'</p><div class="bar" style="max-width:420px"><i style="width:'+(idx/items.length*100)+'%"></i></div></div>'+
   '<div class="card"><div class="scenario">'+esc(it[0])+'</div>'+optsHtml+
   '<div class="feedback" id="fb"></div>'+
   '<div class="btn-row" style="margin-top:20px"><button class="btn ghost small" onclick="go(\'games\')">Keluar</button><button class="btn ghost small" onclick="reshuffleSession()">Acak Sesi Baru</button><span id="nextBtn"></span></div><p style="margin-top:10px;font-size:.88rem">Acak Sesi Baru mengganti soal tanpa XP tambahan. Soal hanya dikeluarkan dari antrean setelah kamu menjawabnya.</p></div>'+footerNote();
@@ -624,36 +626,73 @@ function answerRound(pos){
 }
 /* ---- Silence Challenge ---- */
 let silenceState=null;
+function durationLabel(v){if(v<60)return v+" detik";const m=Math.floor(v/60),d=v%60;return d?m+" menit "+d+" detik":m+" menit"}
+function timerElapsedMs(st){if(!st)return 0;const extra=st.running?performance.now()-st.startedAt:0;return Math.max(0,Math.min(st.totalMs,st.elapsedMs+extra))}
+function clearStateTimer(st){if(st&&st.intervalId){clearInterval(st.intervalId);timers=timers.filter(t=>t!==st.intervalId);st.intervalId=null}}
 function silenceView(g,excludeIdx){
+  stopTimers();
   const picked=pickBankPrompt(g,excludeIdx);
   if(!picked)return bankCompleteView(g);
   const pr=picked.prompt;
-  silenceState={total:pr.duration,left:pr.duration,running:false,urges:0,done:false,promptIdx:picked.idx,prompt:pr};
-  view.innerHTML='<div class="page-head"><span class="tag">The Silence Challenge</span><h2 style="margin-top:12px">'+esc(pr.title)+'</h2><p>'+esc(pr.prompt)+'</p><p style="margin-top:8px"><b style="color:var(--blue-soft)">Fokus:</b> '+esc(pr.focus)+'</p>'+promptProgressHtml(g)+'</div>'+
-  '<div class="card"><label for="silDur">Durasi latihan</label><select id="silDur" onchange="setSilenceDur(this.value)">'+[60,120,180,300,600].map(v=>'<option value="'+v+'" '+(v===pr.duration?'selected':'')+'>'+(v/60)+' menit'+(v===pr.duration?', saran prompt ini':'')+'</option>').join("")+'</select>'+
+  silenceState={totalMs:pr.duration*1000,elapsedMs:0,startedAt:0,intervalId:null,running:false,started:false,urges:0,done:false,rewarded:false,promptIdx:picked.idx,prompt:pr,game:g};
+  view.innerHTML='<div class="page-head"><span class="tag">The Silence Challenge</span><h2 style="margin-top:12px">'+esc(pr.title)+'</h2><p>'+esc(pr.prompt)+'</p><p style="margin-top:8px"><b style="color:var(--blue-soft)">Fokus:</b> '+esc(pr.focus)+'</p>'+exerciseProgressHtml(g)+'</div>'+
+  '<div class="card"><label for="silDur">Durasi latihan</label><select id="silDur" onchange="setSilenceDur(this.value)">'+[60,120,180,300,600].map(v=>'<option value="'+v+'" '+(v===pr.duration?'selected':'')+'>'+durationLabel(v)+(v===pr.duration?', saran latihan ini':'')+'</option>').join("")+'</select>'+
   '<div class="timer-big" id="silTimer" style="margin:26px 0 6px">'+fmtTime(pr.duration)+'</div>'+
   '<p style="text-align:center;color:var(--muted)" id="silMsg">Siap mulai. Letakkan ponselmu, atau tahan dirimu untuk tidak membuka aplikasi chat.</p>'+
   '<div class="bar" style="max-width:480px;margin:18px auto"><i id="silBar" style="width:0%"></i></div>'+
   '<div class="btn-row" style="justify-content:center;margin-top:10px"><button class="btn" id="silStart" onclick="toggleSilence()">Mulai</button>'+
+  '<button class="btn ghost" id="silReset" onclick="resetSilence()" disabled>Atur Ulang Timer</button>'+
   '<button class="btn ghost" onclick="silenceUrge()">Dorongan memeriksa muncul (<span id="urgeCount">0</span>)</button>'+
-   '<button class="btn ghost" onclick="silenceView(GAMES.find(x=>x.id===\'silence\'),silenceState.promptIdx)">Prompt Lain</button><button class="btn ghost" onclick="go(\'games\')">Keluar</button></div>'+
+   '<button class="btn ghost" id="silOther" onclick="silenceView(GAMES.find(x=>x.id===\'silence\'),silenceState.promptIdx)">Latihan Lain</button><button class="btn ghost" onclick="go(\'games\')">Keluar</button></div>'+
   '<div class="feedback" id="fb"></div></div>'+footerNote();
+  renderSilence();
 }
-function fmtTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
-function setSilenceDur(v){if(silenceState.running)return;silenceState.total=+v;silenceState.left=+v;document.getElementById("silTimer").textContent=fmtTime(+v)}
+function fmtTime(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function renderSilence(){
+  const st=silenceState;if(!st)return;
+  const elapsed=timerElapsedMs(st),leftMs=Math.max(0,st.totalMs-elapsed);
+  const timer=document.getElementById("silTimer"),bar=document.getElementById("silBar");
+  if(timer)timer.textContent=fmtTime(leftMs/1000);
+  if(bar)bar.style.width=(st.totalMs?elapsed/st.totalMs*100:0)+"%";
+}
+function setSilenceDur(v){
+  const st=silenceState;if(!st||st.started||st.running||st.done)return;
+  st.totalMs=(+v)*1000;st.elapsedMs=0;renderSilence();
+}
+function resetSilence(){
+  const st=silenceState;if(!st||st.done)return;
+  clearStateTimer(st);st.running=false;st.started=false;st.startedAt=0;st.elapsedMs=0;
+  document.getElementById("silDur").disabled=false;
+  document.getElementById("silReset").disabled=true;
+  document.getElementById("silOther").disabled=false;
+  const btn=document.getElementById("silStart");btn.disabled=false;btn.textContent="Mulai";
+  document.getElementById("silMsg").textContent="Siap mulai. Letakkan ponselmu, atau tahan dirimu untuk tidak membuka aplikasi chat.";
+  document.getElementById("fb").className="feedback";document.getElementById("fb").innerHTML="";
+  renderSilence();
+}
 function toggleSilence(){
   const st=silenceState,btn=document.getElementById("silStart");
-  if(st.done)return;
-  if(st.running){st.running=false;stopTimers();btn.textContent="Lanjutkan";document.getElementById("silMsg").textContent="Jeda. Tidak ada hukuman, lanjutkan saat siap.";return}
-  st.running=true;btn.textContent="Jeda";
+  if(!st||st.done)return;
+  if(st.running){
+    st.elapsedMs=timerElapsedMs(st);st.running=false;st.startedAt=0;clearStateTimer(st);
+    btn.textContent="Lanjutkan";document.getElementById("silMsg").textContent="Jeda. Timer berhenti di waktu yang sama. Lanjutkan saat siap.";
+    renderSilence();return;
+  }
+  st.started=true;st.running=true;st.startedAt=performance.now();btn.textContent="Jeda";
+  document.getElementById("silDur").disabled=true;
+  document.getElementById("silReset").disabled=false;
+  document.getElementById("silOther").disabled=true;
   document.getElementById("silMsg").textContent="Timer berjalan. Amati dorongan yang muncul, lalu biarkan ia lewat.";
-  const iv=setInterval(()=>{
-    st.left--;
-    document.getElementById("silTimer").textContent=fmtTime(Math.max(0,st.left));
-    document.getElementById("silBar").style.width=((st.total-st.left)/st.total*100)+"%";
-    if(st.left<=0){stopTimers();st.running=false;st.done=true;finishSilence()}
-  },1000);
-  timers.push(iv);
+  clearStateTimer(st);
+  st.intervalId=setInterval(()=>{
+    if(silenceState!==st||!st.running)return;
+    renderSilence();
+    if(timerElapsedMs(st)>=st.totalMs){
+      st.elapsedMs=st.totalMs;st.running=false;st.startedAt=0;st.done=true;clearStateTimer(st);renderSilence();finishSilence();
+    }
+  },100);
+  timers.push(st.intervalId);
+  renderSilence();
 }
 function silenceUrge(){
   if(!silenceState||silenceState.done)return;
@@ -663,66 +702,128 @@ function silenceUrge(){
   document.getElementById("silMsg").textContent=msgs[Math.min(silenceState.urges-1,msgs.length-1)];
 }
 function finishSilence(){
-  markBankAnswered(GAMES.find(x=>x.id==="silence"),silenceState.promptIdx);
+  const st=silenceState;if(!st||st.rewarded)return;st.rewarded=true;
+  markBankAnswered(GAMES.find(x=>x.id==="silence"),st.promptIdx);
   S.stats.silence++;S.stats.games++;
   const xp=grantGameXp("silence");if(!xp){touchStreak();save();renderHud()}
-  addHistory("Silence Challenge selesai, "+silenceState.urges+" dorongan dilewati");save();
-  document.getElementById("silStart").textContent="Selesai";document.getElementById("silStart").disabled=true;
+  addHistory("Silence Challenge selesai, "+st.urges+" dorongan dilewati");save();
+  const btn=document.getElementById("silStart");btn.textContent="Selesai";btn.disabled=true;
+  document.getElementById("silReset").disabled=true;
+  document.getElementById("silMsg").textContent="Latihan selesai. Kamu berhasil menunggu sampai timer habis.";
   const fb=document.getElementById("fb");fb.className="feedback show good";
-  fb.innerHTML="<b> Kamu berhasil menunggu.</b> Dorongan memeriksa muncul "+silenceState.urges+" kali dan semuanya kamu lewati. Pesan yang belum dibalas bukan keadaan darurat, dan ketenanganmu tidak harus menunggu balasan siapa pun."+(xp?' <span class="reward">+5 XP · +1 koin</span>':"")+
-  '<div class="btn-row" style="margin-top:14px"><button class="btn small" onclick="playGame(\'silence\')">'+(bankComplete(GAMES.find(x=>x.id==="silence"))?"Lihat Status Bank":"Prompt Berikutnya")+'</button><button class="btn small ghost" onclick="go(\'games\')">Semua Mini Game</button></div>';
+  fb.innerHTML="<b>Kamu berhasil menunggu.</b> Dorongan memeriksa muncul "+st.urges+" kali dan semuanya kamu lewati. Pesan yang belum dibalas bukan keadaan darurat, dan ketenanganmu tidak harus menunggu balasan siapa pun."+(xp?' <span class="reward">+5 XP · +1 koin</span>':"")+
+  '<div class="btn-row" style="margin-top:14px"><button class="btn small" onclick="playGame(\'silence\')">'+(bankComplete(GAMES.find(x=>x.id==="silence"))?"Lihat Status Latihan":"Latihan Berikutnya")+'</button><button class="btn small ghost" onclick="go(\'games\')">Semua Mini Game</button></div>';
 }
 /* ---- Breathing ---- */
 let breathState=null;
+function breathPatternText(pat){return "Tarik napas "+pat[0]+" hitungan, tahan "+pat[1]+", hembuskan "+pat[2]}
+function breathPhases(pat){return [["Tarik napas",pat[0],1,1.35],["Tahan",pat[1],1.35,1.35],["Hembuskan",pat[2],1.35,1]].filter(x=>x[1]>0)}
+function breathPhaseAt(pat,elapsedSec){
+  const phases=breathPhases(pat),cycle=phases.reduce((a,x)=>a+x[1],0);
+  let pos=cycle?elapsedSec%cycle:0;
+  for(const ph of phases){
+    if(pos<ph[1])return{name:ph[0],duration:ph[1],elapsed:pos,from:ph[2],to:ph[3],count:Math.min(ph[1],Math.floor(pos)+1)};
+    pos-=ph[1];
+  }
+  const last=phases[phases.length-1];
+  return{name:last[0],duration:last[1],elapsed:last[1],from:last[2],to:last[3],count:last[1]};
+}
 function breathingView(g,backTo,excludeIdx){
+  stopTimers();
   g=g||GAMES.find(x=>x.id==="breathing");
   const picked=pickBankPrompt(g,excludeIdx);
   if(!picked)return bankCompleteView(g);
   const pr=picked.prompt;
-  breathState={total:pr.duration,left:pr.duration,running:false,done:false,phaseT:0,backTo:backTo||"games",promptIdx:picked.idx,prompt:pr,game:g};
-  view.innerHTML='<div class="page-head"><span class="tag">Mindfulness Breathing</span><h2 style="margin-top:12px">'+esc(pr.title)+'</h2><p>'+esc(pr.prompt)+'</p><p style="margin-top:8px"><b style="color:var(--blue-soft)">Fokus:</b> '+esc(pr.focus)+' · Pola tarik '+pr.pattern[0]+', tahan '+pr.pattern[1]+', hembus '+pr.pattern[2]+' hitungan.</p>'+promptProgressHtml(g)+'</div>'+
-  '<div class="card breath-wrap"><label for="brDur" style="text-align:left">Durasi sesi</label><select id="brDur" onchange="setBreathDur(this.value)">'+[30,60,120,180,300].map(v=>'<option value="'+v+'" '+(v===pr.duration?'selected':'')+'>'+(v<60?v+" detik":(v/60)+" menit")+(v===pr.duration?', saran prompt ini':'')+'</option>').join("")+'</select>'+
+  breathState={totalMs:pr.duration*1000,elapsedMs:0,startedAt:0,intervalId:null,running:false,started:false,done:false,rewarded:false,backTo:backTo||"games",promptIdx:picked.idx,prompt:pr,game:g};
+  view.innerHTML='<div class="page-head"><span class="tag">Mindfulness Breathing</span><h2 style="margin-top:12px">'+esc(pr.title)+'</h2><p>'+esc(pr.prompt)+'</p><p style="margin-top:8px"><b style="color:var(--blue-soft)">Fokus:</b> '+esc(pr.focus)+' · '+breathPatternText(pr.pattern)+'.</p>'+exerciseProgressHtml(g)+'</div>'+
+  '<div class="card breath-wrap"><label for="brDur" style="text-align:left">Durasi sesi</label><select id="brDur" onchange="setBreathDur(this.value)">'+[30,60,90,120,180,300].map(v=>'<option value="'+v+'" '+(v===pr.duration?'selected':'')+'>'+durationLabel(v)+(v===pr.duration?', saran latihan ini':'')+'</option>').join("")+'</select>'+
   '<div class="breath-circle" id="breathCircle">Siap</div>'+
   '<div class="timer-big" id="brTimer">'+fmtTime(pr.duration)+'</div>'+
-  '<p style="color:var(--muted);margin-top:8px" id="brMsg">Duduk nyaman, longgarkan bahumu.</p>'+
+  '<p style="color:var(--muted);margin-top:8px" id="brMsg">Duduk nyaman, longgarkan bahumu. '+breathPatternText(pr.pattern)+'.</p>'+
   '<div class="btn-row" style="justify-content:center;margin-top:18px"><button class="btn" id="brStart" onclick="toggleBreathing()">Mulai Bernapas</button>'+
-   '<button class="btn ghost" onclick="breathingView(breathState.game,breathState.backTo,breathState.promptIdx)">Prompt Lain</button><button class="btn ghost" onclick="go(\''+breathState.backTo+'\')">Keluar</button></div>'+
+  '<button class="btn ghost" id="brReset" onclick="resetBreathing()" disabled>Atur Ulang Timer</button>'+
+   '<button class="btn ghost" id="brOther" onclick="breathingView(breathState.game,breathState.backTo,breathState.promptIdx)">Latihan Lain</button><button class="btn ghost" onclick="go(\''+breathState.backTo+'\')">Keluar</button></div>'+
   '<div class="feedback" id="fb" style="text-align:left"></div></div>'+footerNote();
+  renderBreathing();
 }
-function setBreathDur(v){if(breathState.running)return;breathState.total=+v;breathState.left=+v;document.getElementById("brTimer").textContent=fmtTime(+v)}
+function renderBreathing(){
+  const st=breathState;if(!st)return;
+  const elapsedMs=timerElapsedMs(st),elapsedSec=elapsedMs/1000,leftMs=Math.max(0,st.totalMs-elapsedMs);
+  const timer=document.getElementById("brTimer"),circle=document.getElementById("breathCircle"),msg=document.getElementById("brMsg");
+  if(timer)timer.textContent=fmtTime(leftMs/1000);
+  if(!circle||!msg)return;
+  circle.style.transitionDuration="120ms";
+  if(st.done){
+    circle.textContent="Selesai";circle.style.transform="scale(1)";
+    msg.textContent="Perhatikan bagaimana tubuhmu terasa sekarang dibanding sebelum mulai.";
+    return;
+  }
+  if(!st.started){
+    circle.textContent="Siap";circle.style.transform="scale(1)";
+    msg.textContent="Duduk nyaman, longgarkan bahumu. "+breathPatternText(st.prompt.pattern)+".";
+    return;
+  }
+  const ph=breathPhaseAt(st.prompt.pattern,elapsedSec);
+  const progress=ph.duration?Math.max(0,Math.min(1,ph.elapsed/ph.duration)):0;
+  const scale=S.settings.reduceMotion?1:(ph.from+(ph.to-ph.from)*progress);
+  circle.textContent=ph.name;
+  circle.style.transform="scale("+scale.toFixed(3)+")";
+  msg.textContent=(st.running?"":"Jeda. ")+ph.name+" · hitungan "+ph.count+" dari "+ph.duration+".";
+}
+function setBreathDur(v){
+  const st=breathState;if(!st||st.started||st.running||st.done)return;
+  st.totalMs=(+v)*1000;st.elapsedMs=0;renderBreathing();
+}
+function resetBreathing(){
+  const st=breathState;if(!st||st.done)return;
+  clearStateTimer(st);st.running=false;st.started=false;st.startedAt=0;st.elapsedMs=0;
+  document.getElementById("brDur").disabled=false;
+  document.getElementById("brReset").disabled=true;
+  document.getElementById("brOther").disabled=false;
+  const btn=document.getElementById("brStart");btn.disabled=false;btn.textContent="Mulai Bernapas";
+  document.getElementById("fb").className="feedback";document.getElementById("fb").innerHTML="";
+  renderBreathing();
+}
 function toggleBreathing(){
-  const st=breathState,btn=document.getElementById("brStart"),circle=document.getElementById("breathCircle");
-  if(st.done)return;
-  if(st.running){st.running=false;stopTimers();btn.textContent="Lanjutkan";circle.textContent="Jeda";circle.style.transform="scale(1)";return}
-  st.running=true;btn.textContent="Jeda";
-  const pat=st.prompt.pattern;const phases=[["Tarik napas",pat[0],1.35],["Tahan",pat[1],1.35],["Hembuskan",pat[2],1]].filter(x=>x[1]>0);
-  let pi=0,pt=0;
-  const applyPhase=()=>{circle.textContent=phases[pi][0];circle.style.transitionDuration=phases[pi][1]+"s";circle.style.transform="scale("+(S.settings.reduceMotion?1:phases[pi][2])+")"};
-  applyPhase();
-  const iv=setInterval(()=>{
-    st.left--;pt++;
-    document.getElementById("brTimer").textContent=fmtTime(Math.max(0,st.left));
-    if(pt>=phases[pi][1]){pt=0;pi=(pi+1)%phases.length;applyPhase()}
-    if(st.left<=0){stopTimers();st.running=false;st.done=true;circle.textContent="Selesai";circle.style.transform="scale(1)";finishBreathing()}
-  },1000);
-  timers.push(iv);
+  const st=breathState,btn=document.getElementById("brStart");
+  if(!st||st.done)return;
+  if(st.running){
+    st.elapsedMs=timerElapsedMs(st);st.running=false;st.startedAt=0;clearStateTimer(st);
+    btn.textContent="Lanjutkan";renderBreathing();return;
+  }
+  st.started=true;st.running=true;st.startedAt=performance.now();btn.textContent="Jeda";
+  document.getElementById("brDur").disabled=true;
+  document.getElementById("brReset").disabled=false;
+  document.getElementById("brOther").disabled=true;
+  clearStateTimer(st);
+  st.intervalId=setInterval(()=>{
+    if(breathState!==st||!st.running)return;
+    renderBreathing();
+    if(timerElapsedMs(st)>=st.totalMs){
+      st.elapsedMs=st.totalMs;st.running=false;st.startedAt=0;st.done=true;clearStateTimer(st);renderBreathing();finishBreathing();
+    }
+  },100);
+  timers.push(st.intervalId);
+  renderBreathing();
 }
 function finishBreathing(){
-  markBankAnswered(breathState.game,breathState.promptIdx);
+  const st=breathState;if(!st||st.rewarded)return;st.rewarded=true;
+  markBankAnswered(st.game,st.promptIdx);
   S.stats.breathing++;S.stats.games++;
   const xp=grantGameXp("breathing");if(!xp){touchStreak();save();renderHud()}
   addHistory("Sesi pernapasan mindfulness selesai");save();
-  document.getElementById("brStart").textContent="Selesai";document.getElementById("brStart").disabled=true;
-  document.getElementById("brMsg").textContent="Perhatikan bagaimana tubuhmu terasa sekarang dibanding sebelum mulai.";
+  const btn=document.getElementById("brStart");btn.textContent="Selesai";btn.disabled=true;
+  document.getElementById("brReset").disabled=true;
+  renderBreathing();
   const fb=document.getElementById("fb");fb.className="feedback show good";
-  fb.innerHTML="<b> Sesi selesai.</b> Kamu baru saja melatih perhatian penuh pada napas. Keterampilan ini bisa dipakai sebelum rapat, saat cemas, atau sebelum membalas pesan yang memancing emosi."+(xp?' <span class="reward">+5 XP · +1 koin</span>':"")+
-  '<div class="btn-row" style="margin-top:14px"><button class="btn small" onclick="breathingView(null,\''+breathState.backTo+'\')">Prompt Berikutnya</button><button class="btn small ghost" onclick="go(\'dashboard\')">Ke Dashboard</button></div>';
+  fb.innerHTML="<b>Sesi selesai.</b> Kamu baru saja melatih perhatian penuh pada napas. Keterampilan ini bisa dipakai sebelum rapat, saat cemas, atau sebelum membalas pesan yang memancing emosi."+(xp?' <span class="reward">+5 XP · +1 koin</span>':"")+
+  '<div class="btn-row" style="margin-top:14px"><button class="btn small" onclick="breathingView(null,\''+st.backTo+'\')">'+(bankComplete(st.game)?"Lihat Status Latihan":"Latihan Berikutnya")+'</button><button class="btn small ghost" onclick="go(\'dashboard\')">Ke Dashboard</button></div>';
 }
 VIEWS.mindful=function(){
   page="mindful";renderNav();
   view.innerHTML='<div class="page-head"><h2>Mindfulness Room</h2><p>Ruang tenang untuk melatih perhatian penuh. Pilih latihan yang kamu butuhkan saat ini.</p></div>'+
   '<div class="grid c2">'+
-  '<div class="card"><h3>Pernapasan Terpandu</h3><p>Pola 4-4-6 dengan lingkaran visual. Cocok saat cemas, kesal, atau sebelum tidur.</p><button class="btn small" style="margin-top:14px" onclick="breathingView(null,\'mindful\')">Mulai Bernapas</button></div>'+
+  '<div class="card"><h3>Pernapasan Terpandu</h3><p>Latihan napas terpandu dengan lingkaran visual dan pola yang berganti. Cocok saat cemas, kesal, atau sebelum tidur.</p><button class="btn small" style="margin-top:14px" onclick="breathingView(null,\'mindful\')">Mulai Bernapas</button></div>'+
   '<div class="card"><h3>Pemindaian Tubuh 5-4-3-2-1</h3><p>Teknik grounding: sebutkan dalam hati 5 hal yang kamu lihat, 4 yang bisa disentuh, 3 yang terdengar, 2 yang tercium, 1 yang terasa di lidah. Tekan tombol tiap tahap selesai.</p><div id="groundBox" style="margin-top:14px"></div></div>'+
   '</div>'+
   '<div class="card" style="margin-top:16px"><h3>Pengingat lembut</h3><p>Mindfulness bukan mengosongkan pikiran. Pikiran akan tetap datang; latihanmu adalah menyadarinya dan kembali ke napas tanpa menghakimi diri. Setiap kali kamu kembali, itu satu repetisi yang berhasil.</p></div>'+footerNote();
@@ -744,14 +845,14 @@ function visualView(g,excludeIdx){
   const picked=pickBankPrompt(g,excludeIdx);
   if(!picked)return bankCompleteView(g);
   const pr=picked.prompt;visualState={promptIdx:picked.idx,prompt:pr,game:g};
-  view.innerHTML='<div class="page-head"><span class="tag">Negative Visualization</span><h2 style="margin-top:12px">'+esc(pr.title)+'</h2><p>'+esc(pr.prompt)+'</p><p style="margin-top:8px">Teknik ini bukan untuk menakut-nakuti diri. Bayangkan sebentar, nilai peluangnya secara jujur, lalu siapkan cara menghadapinya.</p>'+promptProgressHtml(g)+'</div>'+
+  view.innerHTML='<div class="page-head"><span class="tag">Negative Visualization</span><h2 style="margin-top:12px">'+esc(pr.title)+'</h2><p>'+esc(pr.prompt)+'</p><p style="margin-top:8px">Teknik ini bukan untuk menakut-nakuti diri. Bayangkan sebentar, nilai peluangnya secara jujur, lalu siapkan cara menghadapinya.</p>'+exerciseProgressHtml(g)+'</div>'+
   '<div class="card">'+
   '<label for="nvWorry">Hal yang sedang kamu khawatirkan</label><input id="nvWorry" value="'+esc(pr.worry)+'" placeholder="Tulis kekhawatiranmu">'+
   '<label for="nvWorst">Skenario terburuk yang realistis</label><textarea id="nvWorst" rows="2" placeholder="Contoh: aku gugup, ada pertanyaan yang tidak bisa kujawab"></textarea>'+
   '<label for="nvChance">Peluang skenario terburuk itu benar-benar terjadi: <b id="nvChanceOut">30%</b></label><input type="range" id="nvChance" min="0" max="100" value="30" oninput="document.getElementById(\'nvChanceOut\').textContent=this.value+\'%\'">'+
   '<label for="nvCope">Bila itu terjadi, apa yang akan kamu lakukan?</label><textarea id="nvCope" rows="2" placeholder="Contoh: mengakui belum tahu, mencatat pertanyaan, menindaklanjuti setelahnya"></textarea>'+
   '<label for="nvLikely">Skenario yang paling mungkin terjadi sebenarnya</label><textarea id="nvLikely" rows="2" placeholder="Contoh: presentasi berjalan cukup baik dengan sedikit gugup di awal"></textarea>'+
-  '<div class="btn-row" style="margin-top:20px"><button class="btn" onclick="finishVisual()">Selesaikan Latihan</button><button class="btn ghost" onclick="visualView(visualState.game,visualState.promptIdx)">Prompt Lain</button><button class="btn ghost" onclick="go(\'games\')">Keluar</button></div>'+
+  '<div class="btn-row" style="margin-top:20px"><button class="btn" onclick="finishVisual()">Selesaikan Latihan</button><button class="btn ghost" onclick="visualView(visualState.game,visualState.promptIdx)">Latihan Lain</button><button class="btn ghost" onclick="go(\'games\')">Keluar</button></div>'+
   '<div class="feedback" id="fb"></div></div>'+footerNote();
 }
 function finishVisual(){
@@ -767,7 +868,7 @@ function finishVisual(){
   addHistory("Negative Visualization: "+worry.slice(0,60));save();
   fb.className="feedback show good";
   fb.innerHTML="<b> Latihan selesai.</b> Kamu menilai peluang terburuk "+chance+"%, dan kamu sudah punya rencana menghadapinya: \""+esc(cope)+"\". Skenario paling mungkin menurutmu sendiri: \""+esc(likely)+"\". Ketakutan menyusut saat diberi bentuk yang jelas dan rencana yang nyata."+(xp?' <span class="reward">+5 XP · +1 koin</span>':"")+
-  '<div class="btn-row" style="margin-top:14px"><button class="btn small" onclick="playGame(\'visual\')">Prompt Berikutnya</button><button class="btn small ghost" onclick="go(\'games\')">Semua Mini Game</button></div>';
+  '<div class="btn-row" style="margin-top:14px"><button class="btn small" onclick="playGame(\'visual\')">Latihan Berikutnya</button><button class="btn small ghost" onclick="go(\'games\')">Semua Mini Game</button></div>';
 }
 /* ================= DAILY QUEST ================= */
 const QUEST_KIND_LABEL={fakta:"Misi menulis",refleksi:"Misi menulis",perilaku:"Misi perilaku",timer:"Misi timer dan mindfulness"};
@@ -926,7 +1027,7 @@ function closeQuestForm(context){
 VIEWS.quest=function(){
   const quests=todayQuests();
   const doneN=quests.filter(q=>S.daily.done[q.id]).length;
-  view.innerHTML='<div class="page-head"><h2>Daily Quest</h2><p>Tiga misi fleksibel untuk hari ini dari bank 30 misi, berganti besok dan tidak mengulang misi yang sama dalam satu siklus 10 hari. Misi menulis dikerjakan langsung di kartu misi dan tersimpan sebagai Refleksi Harian. Selesaikan untuk 15 XP dan 3 koin per misi. Melewati misi tidak dihukum; hidup kadang memang padat.</p></div>'+
+  view.innerHTML='<div class="page-head"><h2>Daily Quest</h2><p>Tiga misi fleksibel untuk hari ini dari 30 misi, berganti besok dan tidak mengulang misi yang sama dalam satu siklus 10 hari. Misi menulis dikerjakan langsung di kartu misi dan tersimpan sebagai Refleksi Harian. Selesaikan untuk 15 XP dan 3 koin per misi. Melewati misi tidak dihukum; hidup kadang memang padat.</p></div>'+
   '<div class="card" style="margin-bottom:16px"><div class="stat-num">'+doneN+' / '+quests.length+'</div><div class="stat-lab">Misi selesai hari ini · streak latihan '+S.streak.count+' hari · '+S.reflections.length+' Refleksi Harian tersimpan</div><div class="bar"><i style="width:'+(doneN/quests.length*100)+'%"></i></div></div>'+
   '<div class="grid">'+quests.map(q=>{
     const done=S.daily.done[q.id],skip=S.daily.skipped[q.id];
