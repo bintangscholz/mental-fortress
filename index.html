@@ -5,46 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mental Fortress - Latihan Ketahanan Mental</title>
 <meta name="description" content="Mental Fortress adalah permainan edukasi psikologi untuk melatih ketahanan mental, pengendalian emosi, mindfulness, dan CBT dasar. Gratis, tanpa login.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='15' y='35' width='70' height='55' rx='8' fill='%237c6cf0'/%3E%3Crect x='15' y='20' width='14' height='25' fill='%237c6cf0'/%3E%3Crect x='43' y='20' width='14' height='25' fill='%237c6cf0'/%3E%3Crect x='71' y='20' width='14' height='25' fill='%237c6cf0'/%3E%3Crect x='42' y='58' width='16' height='32' rx='8' fill='%230b1026'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='15' y='35' width='70' height='55' rx='8' fill='%232563eb'/%3E%3Crect x='15' y='20' width='14' height='25' fill='%232563eb'/%3E%3Crect x='43' y='20' width='14' height='25' fill='%232563eb'/%3E%3Crect x='71' y='20' width='14' height='25' fill='%232563eb'/%3E%3Crect x='42' y='58' width='16' height='32' rx='8' fill='%230b1026'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#070b1e;--bg2:#0b1026;--navy:#101736;--card:#141b3d;--card2:#1a2250;
-  --line:#27306b;--text:#f2f4ff;--muted:#a7aede;--purple:#7c6cf0;--purple2:#a78bfa;
-  --cyan:#38bdf8;--green:#34d399;--amber:#fbbf24;--red:#fb7185;--radius:18px;
+  --line:#1e3a6e;--text:#f4f8ff;--muted:#a8c0e8;--blue:#2563eb;--blue-soft:#7fb0ff;
+  --blue-bright:#4da3ff;--blue-ok:#3b82f6;--blue-pale:#93c5fd;--navy-deep:#1e3a8a;--radius:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -10%,#2b2470 0%,transparent 60%),radial-gradient(900px 500px at -10% 20%,#123a6b 0%,transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);min-height:100vh;overflow-x:hidden}
-a{color:var(--cyan)}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -10%,#122a5e 0%,transparent 60%),radial-gradient(900px 500px at -10% 20%,#123a6b 0%,transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);min-height:100vh;overflow-x:hidden}
+a{color:var(--blue-bright)}
 button{font:inherit;cursor:pointer}
 input,select,textarea{font:inherit;color:var(--text);background:#0d1330;border:1px solid var(--line);border-radius:12px;padding:11px 13px;width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--purple);border-color:transparent}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
 label{font-size:.88rem;color:var(--muted);display:block;margin:14px 0 6px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px 90px}
 header.top{position:sticky;top:0;z-index:50;background:rgba(9,13,34,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top-in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px;font-size:1.08rem;white-space:nowrap}
 .logo svg{flex:none}
-.logo span{color:var(--purple2)}
+.logo span{color:var(--blue-soft)}
 .hud{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .hud .pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:700;white-space:nowrap}
 nav.main{max-width:1180px;margin:0 auto;padding:0 16px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 nav.main::-webkit-scrollbar{display:none}
 nav.main button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 15px;font-weight:600;white-space:nowrap;transition:.15s}
-nav.main button:hover{color:var(--text);border-color:var(--purple)}
-nav.main button.active{background:linear-gradient(135deg,var(--purple),#5b8def);color:#fff;border-color:transparent}
+nav.main button:hover{color:var(--text);border-color:var(--blue)}
+nav.main button.active{background:linear-gradient(135deg,var(--blue),#5b8def);color:#fff;border-color:transparent}
 .hero{padding:56px 0 30px;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
 .hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem);line-height:1.08;letter-spacing:-.5px}
-.hero h1 .grad{background:linear-gradient(90deg,var(--purple2),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .grad{background:linear-gradient(90deg,var(--blue-soft),var(--blue-bright));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{color:var(--muted);font-size:1.08rem;line-height:1.65;margin:18px 0 26px;max-width:560px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--purple),#5b8def);color:#fff;border:none;border-radius:14px;padding:13px 24px;font-weight:700;font-size:1rem;transition:.15s;box-shadow:0 8px 24px rgba(124,108,240,.35)}
-.btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(124,108,240,.45)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blue),#5b8def);color:#fff;border:none;border-radius:14px;padding:13px 24px;font-weight:700;font-size:1rem;transition:.15s;box-shadow:0 8px 24px rgba(37,99,235,.35)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(37,99,235,.45)}
 .btn.ghost{background:var(--card);border:1px solid var(--line);box-shadow:none;color:var(--text)}
 .btn.small{padding:9px 16px;font-size:.92rem;border-radius:11px}
-.btn.danger{background:linear-gradient(135deg,#e11d48,#fb7185);box-shadow:none}
+.btn.danger{background:linear-gradient(135deg,#1e40af,#1e3a8a);box-shadow:none}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .btn-row{display:flex;gap:12px;flex-wrap:wrap}
-.fortress-art{background:linear-gradient(160deg,var(--card2),var(--navy));border:1px solid var(--line);border-radius:26px;padding:28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.fortress-art{background:linear-gradient(160deg,var(--card2),var(--navy));border:1px solid var(--line);border-radius:26px;padding:28px;text-align:center;box-shadow:0 24px 60px rgba(2,8,30,.45)}
 .fortress-art .cap{color:var(--muted);font-size:.92rem;margin-top:14px;line-height:1.55}
 .grid{display:grid;gap:16px}
 .grid.c2{grid-template-columns:repeat(2,1fr)}
@@ -59,67 +59,67 @@ nav.main button.active{background:linear-gradient(135deg,var(--purple),#5b8def);
 .stat-num{font-size:1.9rem;font-weight:800}
 .stat-lab{color:var(--muted);font-size:.85rem;margin-top:2px}
 .bar{height:10px;background:#0d1330;border-radius:999px;overflow:hidden;margin-top:10px}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:999px;transition:width .5s ease}
-.tag{display:inline-block;background:rgba(124,108,240,.18);color:var(--purple2);border:1px solid rgba(167,139,250,.4);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700}
-.tag.green{background:rgba(52,211,153,.14);color:var(--green);border-color:rgba(52,211,153,.4)}
-.tag.amber{background:rgba(251,191,36,.13);color:var(--amber);border-color:rgba(251,191,36,.4)}
-.level-num{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--purple),#5b8def);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;margin-bottom:12px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-bright));border-radius:999px;transition:width .5s ease}
+.tag{display:inline-block;background:rgba(37,99,235,.18);color:var(--blue-soft);border:1px solid rgba(127,176,255,.4);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700}
+.tag.ok{background:rgba(59,130,246,.14);color:var(--blue-ok);border-color:rgba(59,130,246,.4)}
+.tag.muted-tag{background:rgba(147,197,253,.13);color:var(--blue-pale);border-color:rgba(147,197,253,.4)}
+.level-num{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--blue),#5b8def);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;margin-bottom:12px}
 .level-card.locked{opacity:.62}
-.level-card.locked .level-num{background:#232a5c}
+.level-card.locked .level-num{background:#16294f}
 .challenge-list{display:grid;gap:10px;margin-top:16px}
 .challenge-item{display:flex;align-items:center;gap:12px;background:#0d1330;border:1px solid var(--line);border-radius:14px;padding:13px 16px;text-align:left;width:100%;color:var(--text);transition:.15s}
-.challenge-item:hover:not(:disabled){border-color:var(--purple)}
+.challenge-item:hover:not(:disabled){border-color:var(--blue)}
 .challenge-item:disabled{opacity:.55;cursor:not-allowed}
 .challenge-item .st{margin-left:auto;font-size:.85rem;font-weight:700;white-space:nowrap}
-.done-mark{color:var(--green)}
-.scenario{background:#0d1330;border:1px solid var(--line);border-left:4px solid var(--purple);border-radius:14px;padding:18px;line-height:1.7;font-size:1.02rem}
+.done-mark{color:var(--blue-ok)}
+.scenario{background:#0d1330;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:18px;line-height:1.7;font-size:1.02rem}
 .options{display:grid;gap:11px;margin-top:18px}
 .option{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:15px 18px;text-align:left;line-height:1.55;transition:.15s;width:100%}
-.option:hover:not(:disabled){border-color:var(--purple2);background:var(--card2)}
-.option.correct{border-color:var(--green);background:rgba(52,211,153,.13)}
-.option.wrong{border-color:var(--red);background:rgba(251,113,133,.12)}
+.option:hover:not(:disabled){border-color:var(--blue-soft);background:var(--card2)}
+.option.correct{border-color:var(--blue-ok);background:rgba(59,130,246,.13)}
+.option.wrong{border-color:var(--blue-pale);border-style:dashed;background:rgba(30,58,138,.35);opacity:.75}
 .option:disabled{cursor:default}
 .feedback{margin-top:18px;border-radius:14px;padding:17px 19px;line-height:1.65;display:none}
 .feedback.show{display:block;animation:fadeUp .3s ease}
-.feedback.good{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.45)}
-.feedback.learn{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.45)}
+.feedback.good{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.45)}
+.feedback.learn{background:rgba(30,58,138,.35);border:1px dashed rgba(147,197,253,.6)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.reward{font-weight:800;color:var(--amber)}
+.reward{font-weight:800;color:var(--blue-pale)}
 .search-box{max-width:460px;margin-bottom:20px}
 .game-card{display:flex;flex-direction:column;gap:6px}
 .game-card .btn{margin-top:auto;align-self:flex-start}
-.game-icon{font-size:1.7rem}
+.game-icon{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#1e3a8a);border:1px solid var(--blue-soft);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:1px;font-size:.95rem}
 .mood-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .mood-btn{background:#0d1330;border:1px solid var(--line);color:var(--text);border-radius:13px;padding:10px 15px;font-weight:600}
-.mood-btn.sel{border-color:var(--purple);background:rgba(124,108,240,.2)}
+.mood-btn.sel{border-color:var(--blue);background:rgba(37,99,235,.2)}
 .breath-wrap{text-align:center;padding:10px 0}
-.breath-circle{width:190px;height:190px;margin:26px auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#a78bfa,#5b8def 60%,#1e2a6b);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem;box-shadow:0 0 70px rgba(124,108,240,.5);transition:transform 1s ease-in-out}
+.breath-circle{width:190px;height:190px;margin:26px auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7fb0ff,#5b8def 60%,#1e2a6b);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem;box-shadow:0 0 70px rgba(37,99,235,.5);transition:transform 1s ease-in-out}
 .timer-big{font-size:3rem;font-weight:800;letter-spacing:1px;text-align:center}
 .journal-item{background:#0d1330;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .journal-item p{color:var(--muted);line-height:1.6;font-size:.94rem;margin-top:5px}
 .journal-item b{color:var(--text)}
 .badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
 .badge-card{text-align:center;padding:24px 16px}
-.badge-card .ic{font-size:2.3rem;filter:grayscale(1);opacity:.35}
-.badge-card.unlocked .ic{filter:none;opacity:1}
-.badge-card.unlocked{border-color:rgba(251,191,36,.55)}
+.badge-card .ic{width:56px;height:56px;margin:0 auto;border-radius:50%;background:#0d1b3e;border:1px solid var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;letter-spacing:1px}
+.badge-card.unlocked .ic{background:linear-gradient(135deg,var(--blue),#1e3a8a);border-color:var(--blue-soft);color:#fff}
+.badge-card.unlocked{border-color:rgba(127,176,255,.65)}
 .history-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.94rem}
 .history-item:last-child{border-bottom:none}
 .history-item .when{color:var(--muted);white-space:nowrap;font-size:.85rem}
-.notice{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.4);border-radius:14px;padding:16px 19px;line-height:1.65;color:#d7ecff}
+.notice{background:rgba(77,163,255,.1);border:1px solid rgba(77,163,255,.4);border-radius:14px;padding:16px 19px;line-height:1.65;color:#d7ecff}
 footer.site{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 8px;color:var(--muted);font-size:.9rem;line-height:1.7}
 .modal-bg{position:fixed;inset:0;background:rgba(4,6,18,.75);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
 .modal-bg.show{display:flex}
 .modal{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;max-width:440px;width:100%}
 .modal h3{margin-bottom:10px}
 .modal p{color:var(--muted);line-height:1.65}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,var(--purple),#5b8def);color:#fff;font-weight:700;border-radius:14px;padding:13px 22px;z-index:120;transition:.3s;box-shadow:0 16px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,var(--blue),#5b8def);color:#fff;font-weight:700;border-radius:14px;padding:13px 22px;z-index:120;transition:.3s;box-shadow:0 16px 40px rgba(2,8,30,.5);max-width:92vw;text-align:center}
 .toast.show{transform:translateX(-50%)}
 .quest-item{display:flex;gap:14px;align-items:flex-start}
 .quest-item .acts{margin-left:auto;display:flex;gap:8px;flex:none}
 .range-row{display:flex;align-items:center;gap:14px}
 .range-row output{font-weight:800;font-size:1.1rem;min-width:34px;text-align:center}
-input[type=range]{padding:0;accent-color:var(--purple)}
+input[type=range]{padding:0;accent-color:var(--blue)}
 @media(max-width:900px){
   .hero{grid-template-columns:1fr;padding-top:38px}
   .grid.c3,.grid.c4{grid-template-columns:repeat(2,1fr)}
@@ -138,7 +138,7 @@ input[type=range]{padding:0;accent-color:var(--purple)}
 <header class="top">
   <div class="top-in">
     <div class="logo">
-      <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect x="15" y="35" width="70" height="55" rx="8" fill="#7c6cf0"/><rect x="15" y="20" width="14" height="25" fill="#7c6cf0"/><rect x="43" y="20" width="14" height="25" fill="#7c6cf0"/><rect x="71" y="20" width="14" height="25" fill="#7c6cf0"/><rect x="42" y="58" width="16" height="32" rx="8" fill="#0b1026"/></svg>
+      <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect x="15" y="35" width="70" height="55" rx="8" fill="#2563eb"/><rect x="15" y="20" width="14" height="25" fill="#2563eb"/><rect x="43" y="20" width="14" height="25" fill="#2563eb"/><rect x="71" y="20" width="14" height="25" fill="#2563eb"/><rect x="42" y="58" width="16" height="32" rx="8" fill="#0b1026"/></svg>
       Mental <span>Fortress</span>
     </div>
     <div class="hud" id="hud"></div>
@@ -201,7 +201,7 @@ const LEVELS=[
 ["Merayakan Progres","Kamu menyadari sekarang lebih jarang terpancing emosi dibanding dulu. Sikap yang tepat?",["Menganggapnya tidak berarti","Mengakui progres itu dan menjadikannya bukti kemampuanmu","Berhenti berlatih karena merasa selesai"],1,"Mengakui kemajuan memperkuat identitas baru: seseorang yang mampu mengelola dirinya."]]}
 ];
 const GAMES=[
-{id:"fact",icon:"🔍",name:"Fact or Assumption",desc:"Pisahkan fakta dari dugaan dalam pikiranmu.",type:"binary",a:"Fakta",b:"Asumsi",items:[
+{id:"fact",icon:"FA",name:"Fact or Assumption",desc:"Pisahkan fakta dari dugaan dalam pikiranmu.",type:"binary",a:"Fakta",b:"Asumsi",items:[
 ["Pesanmu sudah dibaca pukul 14.05 dan belum dibalas sampai sekarang.",0,"Waktu baca adalah data yang teramati. Alasan belum dibalas belum diketahui."],
 ["Dia tidak membalas karena dia membenciku.",1,"Ini dugaan tentang isi hati orang lain tanpa bukti langsung."],
 ["Nilai ujianku 62, di bawah target 75 yang kutetapkan.",0,"Angka dan target adalah fakta. Makna tentang nilai dirimu adalah tafsiran terpisah."],
@@ -212,7 +212,7 @@ const GAMES=[
 ["Dia tersenyum ke orang lain, berarti dia lebih suka mereka daripada aku.",1,"Senyum adalah fakta kecil, kesimpulan perbandingannya adalah asumsi."],
 ["Aku tidur hanya 4 jam semalam dan merasa lelah hari ini.",0,"Durasi tidur dan rasa lelah adalah pengalaman yang teramati."],
 ["Orang yang tidak menghubungiku duluan pasti tidak peduli.",1,"Motif orang tidak bisa disimpulkan dari satu perilaku saja."]]},
-{id:"control",icon:"🎛️",name:"Control or Let Go",desc:"Pilah hal yang bisa kamu kendalikan dan yang perlu dilepas.",type:"binary",a:"Bisa Kukendalikan",b:"Lepaskan",items:[
+{id:"control",icon:"CL",name:"Control or Let Go",desc:"Pilah hal yang bisa kamu kendalikan dan yang perlu dilepas.",type:"binary",a:"Bisa Kukendalikan",b:"Lepaskan",items:[
 ["Persiapan dan usahaku sebelum wawancara.",0,"Persiapan ada di lingkaran kendalimu dan layak menerima energi."],
 ["Keputusan akhir pewawancara.",1,"Hasil akhir melibatkan orang lain. Kamu sudah mengendalikan bagianmu."],
 ["Cara aku menyampaikan keberatan dengan sopan.",0,"Pilihan kata dan nada adalah milikmu."],
@@ -223,44 +223,44 @@ const GAMES=[
 ["Masa lalu dan keputusan yang sudah terjadi.",1,"Yang bisa diubah adalah pelajaran dan langkah berikutnya."],
 ["Batasanku dalam menerima pekerjaan tambahan.",0,"Mengatakan tidak dengan jelas adalah kendali yang sehat."],
 ["Perasaan orang lain terhadap batasanku.",1,"Kamu bertanggung jawab atas cara menyampaikan, bukan atas semua reaksi orang."]]},
-{id:"reaction",icon:"⚡",name:"Emotional Reaction Test",desc:"Pilih respons terbaik dalam situasi yang memancing emosi.",type:"choice",items:[
+{id:"reaction",icon:"ER",name:"Emotional Reaction Test",desc:"Pilih respons terbaik dalam situasi yang memancing emosi.",type:"choice",items:[
 ["Rekan kerja menyela presentasimu dan mengklaim idemu sebagai idenya. Kamu merasa panas. Respons terbaik?",["Menuduhnya pencuri di depan semua orang","Catat kejadiannya, lalu bicarakan empat mata dengan bukti dan tenang","Diam selamanya dan memendam dendam"],1,"Mengumpulkan fakta dan berbicara langsung lebih efektif daripada ledakan atau pendaman."],
 ["Pasangan lupa hari pentingmu. Kamu kecewa berat. Langkah sehat?",["Menguji dia dengan diam berhari-hari","Sampaikan rasa kecewa dan kebutuhanmu secara jelas","Membalas melupakan hari pentingnya"],1,"Kebutuhan yang disampaikan jelas memberi peluang perbaikan. Ujian diam hanya menambah jarak."],
 ["Komentar kasar muncul di media sosialmu. Apa yang kamu lakukan?",["Membalas lebih kasar agar menang","Tidak wajib menanggapi; sembunyikan atau laporkan bila melanggar","Menghapus akun dan menyalahkan diri"],1,"Kamu berhak mengatur ruangmu. Tidak semua serangan layak menerima energimu."],
 ["Anak atau adikmu menumpahkan minuman ke laptopmu. Emosi meledak. Prioritas pertama?",["Berteriak agar dia kapok","Amankan laptop, tarik napas, baru bicarakan tanggung jawab dengan tenang","Mendiamkannya seminggu"],1,"Keselamatan dan ketenangan dulu, pembahasan tanggung jawab menyusul."],
 ["Kamu kalah lomba yang sangat kamu inginkan. Malam ini terasa berat. Sikap yang membantu?",["Menganggap dirimu tidak berbakat","Izinkan kecewa, istirahat, lalu evaluasi dengan kepala dingin besok","Langsung mendaftar semua lomba untuk membuktikan diri"],1,"Duka kecil perlu ruang. Evaluasi lebih jernih setelah emosi mereda."],
 ["Teman bercanda tentang kekuranganmu di depan orang banyak. Respons yang menjaga harga diri?",["Tertawa terpaksa lalu menangis sendirian","Sampaikan batas dengan tenang: candaan itu tidak nyaman bagimu","Membalas membuka aibnya"],1,"Batasan yang disampaikan jelas melindungi hubungan dan dirimu."]]},
-{id:"detective",icon:"🕵️",name:"Overthinking Detective",desc:"Temukan distorsi kognitif yang bersembunyi dalam skenario.",type:"choice",items:[
+{id:"detective",icon:"OD",name:"Overthinking Detective",desc:"Temukan distorsi kognitif yang bersembunyi dalam skenario.",type:"choice",items:[
 ["\"Presentasiku kurang sempurna, berarti aku gagal total sebagai profesional.\" Distorsi ini adalah...",["Hitam putih, semua atau tidak sama sekali","Membaca pikiran","Meramal masa depan"],0,"Pikiran hitam putih menghapus wilayah tengah: presentasi bisa kurang sempurna tetapi tetap cukup baik."],
 ["\"Dia tidak menyapaku pagi ini, pasti dia marah besar padaku.\" Distorsi ini adalah...",["Generalisasi berlebihan","Membaca pikiran","Penyaringan negatif"],1,"Kamu menebak isi pikiran orang tanpa memeriksa bukti lain, misalnya dia sedang terburu-buru."],
 ["\"Kalau aku bicara di rapat, aku pasti akan mempermalukan diri dan semua orang mengingatnya selamanya.\" Distorsi ini adalah...",["Meramal masa depan dan melebih-lebihkan","Labeling","Personalisasi"],0,"Ramalan buruk yang diperbesar membuat ancaman terasa pasti, padahal belum terjadi."],
 ["\"Timku kalah, ini semua salahku sepenuhnya.\" Distorsi ini adalah...",["Personalisasi berlebihan","Membaca pikiran","Hitam putih"],0,"Mengambil seluruh tanggung jawab atas hasil tim mengabaikan banyak faktor lain."],
 ["\"Aku memang pemalas dan tidak berguna.\" Distorsi ini adalah...",["Labeling, memberi label global pada diri","Penyaringan negatif","Meramal masa depan"],0,"Label global mengubah satu perilaku menjadi identitas. Perilaku bisa diubah, label menutup pintu perubahan."],
 ["\"Dari sepuluh masukan baik, satu kritik ini membuktikan karyaku buruk.\" Distorsi ini adalah...",["Penyaringan negatif","Personalisasi","Generalisasi"],0,"Fokus hanya pada yang negatif membuat gambaran keseluruhan jadi miring."]]},
-{id:"silence",icon:"🤫",name:"The Silence Challenge",desc:"Latihan menghadapi pesan yang belum dibalas tanpa terus memeriksa ponsel.",type:"silence"},
-{id:"anger",icon:"🌋",name:"Anger Management Simulator",desc:"Hadapi situasi pemancing amarah dan pilih jalur yang tidak merugikan.",type:"choice",items:[
+{id:"silence",icon:"SC",name:"The Silence Challenge",desc:"Latihan menghadapi pesan yang belum dibalas tanpa terus memeriksa ponsel.",type:"silence"},
+{id:"anger",icon:"AM",name:"Anger Management Simulator",desc:"Hadapi situasi pemancing amarah dan pilih jalur yang tidak merugikan.",type:"choice",items:[
 ["Pengendara lain menyerobot dan hampir menyenggolmu. Tanganmu gemetar ingin mengejar. Pilihan aman?",["Kejar dan hadang dia","Menepi bila perlu, atur napas, lanjutkan perjalanan dengan selamat","Turun dan tantang berkelahi"],1,"Keselamatan mengalahkan gengsi. Amarah di jalan adalah salah satu yang paling berbahaya."],
 ["Atasan menyalahkanmu atas kesalahan orang lain di depan tim. Darahmu mendidih. Langkah bijak?",["Berteriak membela diri saat itu juga","Minta waktu bicara setelah rapat dan siapkan fakta yang rapi","Membalas dengan sabotase pekerjaan"],1,"Fakta yang disiapkan tenang lebih meyakinkan daripada pembelaan saat emosi memuncak."],
 ["Antrean panjang dan seseorang menyerobot. Kamu ingin memaki. Respons proporsional?",["Memaki keras agar semua dengar","Tegur singkat dan sopan, atau laporkan ke petugas bila perlu","Mendorong orang itu"],1,"Menegur boleh, dengan cara yang tidak memperkeruh. Proporsi adalah kuncinya."],
 ["Pasangan mengkritik caramu mengurus rumah dengan nada tinggi. Kamu ingin membalas lebih keras. Jeda yang sehat?",["Balas dengan daftar kesalahannya","Akui topiknya penting, minta jeda 20 menit untuk menenangkan diri lalu lanjutkan","Pergi dan tidak pulang semalaman tanpa kabar"],1,"Jeda yang disepakati berbeda dari menghindar. Kembali setelah tenang adalah bagian dari kesepakatan."],
 ["Kamu menerima tagihan tak terduga yang besar. Panik dan marah bercampur. Langkah pertama?",["Menghancurkan barang di sekitar","Duduk, periksa rincian tagihan, hubungi pihak terkait untuk klarifikasi","Mengabaikan tagihan selamanya"],1,"Memeriksa fakta mengubah kepanikan menjadi masalah yang bisa dipecah langkah demi langkah."],
 ["Adikmu meminjam barangmu tanpa izin dan mengembalikannya rusak. Kamu sangat kesal. Cara menyelesaikan?",["Mengambil barangnya sebagai balasan","Sampaikan aturan izin dan minta tanggung jawab perbaikan secara jelas","Memutus hubungan selamanya"],1,"Aturan dan tanggung jawab yang jelas menyelesaikan masalah tanpa perang balasan."]]},
-{id:"breathing",icon:"🌬️",name:"Mindfulness Breathing",desc:"Pernapasan terpandu dengan lingkaran yang mengembang dan mengempis.",type:"breathing"},
-{id:"matters",icon:"⚖️",name:"What Really Matters?",desc:"Nilai apakah suatu masalah layak menerima energi mentalmu.",type:"choice",items:[
+{id:"breathing",icon:"MB",name:"Mindfulness Breathing",desc:"Pernapasan terpandu dengan lingkaran yang mengembang dan mengempis.",type:"breathing"},
+{id:"matters",icon:"WM",name:"What Really Matters?",desc:"Nilai apakah suatu masalah layak menerima energi mentalmu.",type:"choice",items:[
 ["Orang asing di internet tidak menyukai pendapatmu. Energi yang layak?",["Semalaman memikirkannya","Sedikit atau tidak sama sekali, hidupmu tidak ditentukan dia","Membuat akun baru untuk membalas"],1,"Pendapat orang asing yang tidak mengenalmu berdampak kecil pada hidupmu. Simpan energi untuk yang berarti."],
 ["Kesehatanmu menurun karena kurang tidur berminggu-minggu. Energi yang layak?",["Abaikan saja","Besar, ini fondasi semua aktivitasmu","Nanti saja kalau sudah parah"],1,"Kesehatan adalah masalah berdampak panjang. Ia layak mendapat perhatian serius."],
 ["Salah ketik kecil di chat grup. Energi yang layak?",["Malu berhari-hari","Kecil, betulkan bila perlu lalu lanjut","Keluar dari grup selamanya"],1,"Kesalahan kecil yang mudah diperbaiki tidak layak menyita hari."],
 ["Hubungan dengan keluarga renggang dan membuatmu sedih berbulan-bulan. Energi yang layak?",["Tidak penting","Besar, hubungan inti memengaruhi kesejahteraan jangka panjang","Tunggu mereka berubah sendiri"],1,"Hubungan dekat yang bermasalah layak diupayakan, termasuk dengan bantuan pihak ketiga bila perlu."],
 ["Kamu tidak diundang ke satu acara teman. Energi yang layak?",["Membuktikan semua orang membencimu","Wajar kecewa sebentar, tetapi tidak menentukan nilai persahabatanmu","Memutus semua pertemanan"],1,"Satu acara bukan vonis atas seluruh hubungan. Rasa kecewa sesaat itu manusiawi."],
 ["Utang mulai menumpuk dan bunga berjalan. Energi yang layak?",["Hindari memikirkannya","Besar, buat rencana pembayaran dan cari nasihat bila perlu","Pinjam lagi untuk menutup tanpa rencana"],1,"Masalah keuangan yang bertumbuh perlu dihadapi dengan rencana, bukan dihindari."]]},
-{id:"rejection",icon:"💌",name:"Rejection Simulator",desc:"Latih respons sehat saat menghadapi penolakan.",type:"choice",items:[
+{id:"rejection",icon:"RS",name:"Rejection Simulator",desc:"Latih respons sehat saat menghadapi penolakan.",type:"choice",items:[
 ["Kamu menyatakan perasaan dan dia menjawab tidak bisa. Respons yang menjaga harga diri?",["Memohon berkali-kali agar berubah pikiran","Berterima kasih atas kejujurannya, beri ruang untuk berduka, lalu lanjutkan hidup","Menjelekkannya ke semua orang"],1,"Penolakan romantis menyakitkan tetapi bukan vonis nilai dirimu. Menghormati jawaban adalah bentuk kekuatan."],
 ["Naskahmu ditolak penerbit untuk ketiga kalinya. Langkah tangguh?",["Berhenti menulis selamanya","Minta atau cari umpan balik, perbaiki, kirim ke tempat yang lebih cocok","Menganggap semua penerbit tidak becus"],1,"Penolakan karya sering soal kecocokan pasar. Umpan balik mengubahnya jadi bahan perbaikan."],
 ["Teman-teman pergi tanpa mengajakmu. Pikiran penyeimbang?",["\"Aku memang tidak diinginkan\"","\"Mungkin ada alasan praktis; aku bisa bertanya atau merencanakan kegiatanku sendiri\"","\"Aku akan membalas mengucilkan mereka\""],1,"Ada banyak penjelasan selain penolakan pribadi. Memeriksa atau bergerak sendiri lebih sehat daripada menyimpulkan."],
 ["Beasiswa impianmu jatuh ke orang lain. Sikap yang membangun?",["Menganggap masa depanmu selesai","Bersedih secukupnya, lalu cari jalur pendanaan dan kesempatan lain","Membenci penerima beasiswa"],1,"Satu pintu tertutup tidak menutup seluruh jalan. Kesempatan lain biasanya ada bagi yang terus mencari."],
 ["Idemu ditolak dalam rapat tim. Respons profesional?",["Diam dan tidak pernah usul lagi","Tanyakan alasan penolakan dan catat untuk usulan berikutnya","Memaksakan ide lewat jalur belakang"],1,"Alasan penolakan adalah data gratis untuk usulan yang lebih kuat berikutnya."],
 ["Kamu tidak lolos seleksi tim olahraga sekolah. Pelajaran yang bisa diambil?",["\"Aku tidak berbakat olahraga apa pun\"","\"Levelku saat ini belum cukup untuk tim ini; latihan terarah bisa mengubahnya\"","\"Pelatihnya pasti pilih kasih\""],1,"Hasil seleksi menggambarkan level saat ini, bukan batas selamanya."]]},
-{id:"visual",icon:"🔭",name:"Negative Visualization",desc:"Bayangkan kemungkinan buruk secara terukur, lalu siapkan cara menghadapinya.",type:"visual"}
+{id:"visual",icon:"NV",name:"Negative Visualization",desc:"Bayangkan kemungkinan buruk secara terukur, lalu siapkan cara menghadapinya.",type:"visual"}
 ];
 const QUEST_POOL=[
 {id:"q1",title:"Jeda memeriksa status",desc:"Tidak memeriksa status online seseorang selama 3 jam. Alihkan perhatian ke aktivitasmu sendiri."},
@@ -278,21 +278,21 @@ const QUEST_POOL=[
 ];
 const DISTORTIONS=["Membaca pikiran","Meramal masa depan","Hitam putih","Generalisasi berlebihan","Labeling","Personalisasi","Penyaringan negatif","Melebih-lebihkan","Alasan emosional","Kata harus dan seharusnya"];
 const ACHIEVEMENTS=[
-{id:"first-step",icon:"🌱",name:"Langkah Pertama",desc:"Selesaikan 1 tantangan campaign.",test:s=>countDone(s)>=1},
-{id:"observer",icon:"👁️",name:"Pengamat Terlatih",desc:"Selesaikan semua tantangan Level 1.",test:s=>levelDone(s,0)>=5},
-{id:"unbothered",icon:"🕊️",name:"Tidak Mudah Terusik",desc:"Selesaikan semua tantangan Level 2.",test:s=>levelDone(s,1)>=5},
-{id:"slayer",icon:"⚔️",name:"Pembasmi Overthinking",desc:"Selesaikan semua tantangan Level 3.",test:s=>levelDone(s,2)>=5},
-{id:"halfway",icon:"🏰",name:"Setengah Benteng",desc:"Selesaikan 20 tantangan campaign.",test:s=>countDone(s)>=20},
-{id:"fortress",icon:"👑",name:"Inner Fortress",desc:"Selesaikan seluruh 40 tantangan campaign.",test:s=>countDone(s)>=40},
-{id:"gamer",icon:"🎮",name:"Penjelajah Mini Game",desc:"Mainkan mini game 10 kali.",test:s=>s.stats.games>=10},
-{id:"sharp",icon:"🎯",name:"Pikiran Jernih",desc:"Jawab benar 25 soal mini game.",test:s=>s.stats.correct>=25},
-{id:"breather",icon:"🌬️",name:"Napas Tenang",desc:"Selesaikan 3 sesi pernapasan.",test:s=>s.stats.breathing>=3},
-{id:"silence",icon:"🤫",name:"Raja Keheningan",desc:"Selesaikan 2 Silence Challenge.",test:s=>s.stats.silence>=2},
-{id:"journal",icon:"📓",name:"Penulis Jurnal",desc:"Simpan 5 entri CBT Journal.",test:s=>s.journal.length>=5},
-{id:"quester",icon:"🗓️",name:"Pemburu Misi",desc:"Selesaikan 7 Daily Quest.",test:s=>s.stats.quests>=7},
-{id:"streak3",icon:"🔥",name:"Tiga Hari Berturut",desc:"Latihan 3 hari berturut-turut.",test:s=>s.streak.count>=3},
-{id:"streak7",icon:"🌟",name:"Seminggu Konsisten",desc:"Latihan 7 hari berturut-turut.",test:s=>s.streak.count>=7},
-{id:"coins",icon:"🪙",name:"Pengumpul Koin",desc:"Kumpulkan 200 koin.",test:s=>s.coins>=200}
+{id:"first-step",icon:"01",name:"Langkah Pertama",desc:"Selesaikan 1 tantangan campaign.",test:s=>countDone(s)>=1},
+{id:"observer",icon:"02",name:"Pengamat Terlatih",desc:"Selesaikan semua tantangan Level 1.",test:s=>levelDone(s,0)>=5},
+{id:"unbothered",icon:"03",name:"Tidak Mudah Terusik",desc:"Selesaikan semua tantangan Level 2.",test:s=>levelDone(s,1)>=5},
+{id:"slayer",icon:"04",name:"Pembasmi Overthinking",desc:"Selesaikan semua tantangan Level 3.",test:s=>levelDone(s,2)>=5},
+{id:"halfway",icon:"05",name:"Setengah Benteng",desc:"Selesaikan 20 tantangan campaign.",test:s=>countDone(s)>=20},
+{id:"fortress",icon:"06",name:"Inner Fortress",desc:"Selesaikan seluruh 40 tantangan campaign.",test:s=>countDone(s)>=40},
+{id:"gamer",icon:"07",name:"Penjelajah Mini Game",desc:"Mainkan mini game 10 kali.",test:s=>s.stats.games>=10},
+{id:"sharp",icon:"08",name:"Pikiran Jernih",desc:"Jawab benar 25 soal mini game.",test:s=>s.stats.correct>=25},
+{id:"breather",icon:"09",name:"Napas Tenang",desc:"Selesaikan 3 sesi pernapasan.",test:s=>s.stats.breathing>=3},
+{id:"silence",icon:"10",name:"Raja Keheningan",desc:"Selesaikan 2 Silence Challenge.",test:s=>s.stats.silence>=2},
+{id:"journal",icon:"11",name:"Penulis Jurnal",desc:"Simpan 5 entri CBT Journal.",test:s=>s.journal.length>=5},
+{id:"quester",icon:"12",name:"Pemburu Misi",desc:"Selesaikan 7 Daily Quest.",test:s=>s.stats.quests>=7},
+{id:"streak3",icon:"13",name:"Tiga Hari Berturut",desc:"Latihan 3 hari berturut-turut.",test:s=>s.streak.count>=3},
+{id:"streak7",icon:"14",name:"Seminggu Konsisten",desc:"Latihan 7 hari berturut-turut.",test:s=>s.streak.count>=7},
+{id:"coins",icon:"15",name:"Pengumpul Koin",desc:"Kumpulkan 200 koin.",test:s=>s.coins>=200}
 ];
 /* ================= STATE ================= */
 const KEY="mentalFortressV1";
@@ -324,7 +324,7 @@ function toast(msg){const el=document.getElementById("toast");el.textContent=msg
 function renderHud(){
   const c=charLevel(S.xp);
   document.getElementById("hud").innerHTML=
-   '<span class="pill">⭐ Lv '+c.lv+'</span><span class="pill">✨ '+S.xp+' XP</span><span class="pill">🪙 '+S.coins+'</span><span class="pill">🔥 '+S.streak.count+' hari</span>';
+   '<span class="pill">Level '+c.lv+'</span><span class="pill">'+S.xp+' XP</span><span class="pill">Koin '+S.coins+'</span><span class="pill">Streak '+S.streak.count+' hari</span>';
 }
 const PAGES=[["landing","Beranda"],["dashboard","Dashboard"],["campaign","Level & Campaign"],["games","Mini Games"],["quest","Daily Quest"],["journal","CBT Journal"],["mindful","Mindfulness Room"],["achieve","Achievement"],["stats","Progress & Statistik"],["settings","Pengaturan"]];
 let page="landing";
@@ -350,15 +350,15 @@ VIEWS.landing=function(){
   '<button class="btn ghost" onclick="go(\'campaign\')">Lihat Campaign</button></div>'+
   '<p style="color:var(--muted);margin-top:18px;font-size:.92rem">Tanpa login. Tanpa iklan. Progres tersimpan otomatis di perangkatmu.</p>'+
   '</div><div class="fortress-art">'+
-  '<svg width="210" height="170" viewBox="0 0 210 170" aria-hidden="true"><rect x="25" y="60" width="160" height="95" rx="10" fill="#232a5c"/><rect x="25" y="32" width="26" height="42" fill="#7c6cf0"/><rect x="92" y="22" width="26" height="52" fill="#a78bfa"/><rect x="159" y="32" width="26" height="42" fill="#7c6cf0"/><rect x="88" y="105" width="34" height="50" rx="17" fill="#0b1026"/><circle cx="105" cy="52" r="7" fill="#fbbf24"/><rect x="103" y="52" width="4" height="16" fill="#fbbf24"/><circle cx="48" cy="95" r="5" fill="#38bdf8"/><circle cx="162" cy="95" r="5" fill="#38bdf8"/><circle cx="70" cy="120" r="4" fill="#34d399"/><circle cx="140" cy="120" r="4" fill="#34d399"/></svg>'+
+  '<svg width="210" height="170" viewBox="0 0 210 170" aria-hidden="true"><rect x="25" y="60" width="160" height="95" rx="10" fill="#16294f"/><rect x="25" y="32" width="26" height="42" fill="#2563eb"/><rect x="92" y="22" width="26" height="52" fill="#7fb0ff"/><rect x="159" y="32" width="26" height="42" fill="#2563eb"/><rect x="88" y="105" width="34" height="50" rx="17" fill="#0b1026"/><circle cx="105" cy="52" r="7" fill="#93c5fd"/><rect x="103" y="52" width="4" height="16" fill="#93c5fd"/><circle cx="48" cy="95" r="5" fill="#4da3ff"/><circle cx="162" cy="95" r="5" fill="#4da3ff"/><circle cx="70" cy="120" r="4" fill="#3b82f6"/><circle cx="140" cy="120" r="4" fill="#3b82f6"/></svg>'+
   '<div class="stat-num">Lv '+c.lv+' · '+TITLES[c.lv-1]+'</div>'+
   '<p class="cap">'+done+' dari 40 tantangan selesai. '+(done===0?"Bentengmu menunggu fondasi pertama.":"Bentengmu makin kokoh, teruskan.")+'</p>'+
   '<div class="bar"><i style="width:'+Math.round(done/40*100)+'%"></i></div>'+
   '</div></section>'+
   '<div class="grid c3">'+
-  '<div class="card"><h3>🗺️ 8 Level Campaign</h3><p>Dari The Observer sampai The Inner Fortress, masing-masing 5 tantangan interaktif dengan penjelasan psikologis.</p></div>'+
-  '<div class="card"><h3>🎮 10 Mini Game</h3><p>Fact or Assumption, Control or Let Go, Silence Challenge, pernapasan mindfulness, dan lainnya. Skenario berganti tiap sesi.</p></div>'+
-  '<div class="card"><h3>📓 Jurnal CBT</h3><p>Catat pemicu, uji bukti pikiran negatif, dan susun interpretasi yang lebih realistis. Tersimpan aman di browsermu.</p></div>'+
+  '<div class="card"><h3>8 Level Campaign</h3><p>Dari The Observer sampai The Inner Fortress, masing-masing 5 tantangan interaktif dengan penjelasan psikologis.</p></div>'+
+  '<div class="card"><h3>10 Mini Game</h3><p>Fact or Assumption, Control or Let Go, Silence Challenge, pernapasan mindfulness, dan lainnya. Skenario berganti tiap sesi.</p></div>'+
+  '<div class="card"><h3>Jurnal CBT</h3><p>Catat pemicu, uji bukti pikiran negatif, dan susun interpretasi yang lebih realistis. Tersimpan aman di browsermu.</p></div>'+
   '</div>'+
   '<div class="notice" style="margin-top:22px">Latihan ini mengajarkan ketahanan, bukan sikap cuek. Emosi tetap diakui, masalah serius tetap ditangani, dan meminta bantuan tetap dianggap kekuatan.</div>'+
   footerNote();
@@ -374,19 +374,19 @@ VIEWS.dashboard=function(){
   '<div class="grid c4">'+
   '<div class="card"><div class="stat-num">Lv '+c.lv+'</div><div class="stat-lab">'+TITLES[c.lv-1]+'</div><div class="bar"><i style="width:'+c.pct+'%"></i></div><p style="margin-top:8px;font-size:.85rem">'+(c.next?S.xp+" / "+c.next+" XP menuju level berikutnya":"Level maksimum tercapai")+'</p></div>'+
   '<div class="card"><div class="stat-num">'+pct+'%</div><div class="stat-lab">Campaign selesai</div><div class="bar"><i style="width:'+pct+'%"></i></div><p style="margin-top:8px;font-size:.85rem">'+done+' dari 40 tantangan</p></div>'+
-  '<div class="card"><div class="stat-num">🪙 '+S.coins+'</div><div class="stat-lab">Koin terkumpul</div><p style="margin-top:8px;font-size:.85rem">Koin adalah penanda progres, bukan mata uang sungguhan.</p></div>'+
-  '<div class="card"><div class="stat-num">🔥 '+S.streak.count+'</div><div class="stat-lab">Hari beruntun latihan</div><p style="margin-top:8px;font-size:.85rem">Misi hari ini: '+qDone+' dari '+quests.length+' selesai</p></div>'+
+  '<div class="card"><div class="stat-num">Koin '+S.coins+'</div><div class="stat-lab">Koin terkumpul</div><p style="margin-top:8px;font-size:.85rem">Koin adalah penanda progres, bukan mata uang sungguhan.</p></div>'+
+  '<div class="card"><div class="stat-num">Streak '+S.streak.count+'</div><div class="stat-lab">Hari beruntun latihan</div><p style="margin-top:8px;font-size:.85rem">Misi hari ini: '+qDone+' dari '+quests.length+' selesai</p></div>'+
   '</div>'+
   '<div class="grid c2" style="margin-top:16px">'+
-  '<div class="card"><h3>🎯 Tantangan berikutnya</h3>'+(nextCh?'<p><b style="color:var(--text)">Level '+(nextCh.li+1)+' · '+esc(LEVELS[nextCh.li].name)+'</b><br>'+esc(LEVELS[nextCh.li].challenges[nextCh.ci][0])+'</p><button class="btn small" style="margin-top:14px" onclick="playChallenge('+nextCh.li+','+nextCh.ci+')">Mainkan Sekarang</button>':'<p>Semua tantangan campaign selesai. Luar biasa, bentengmu utuh. Kamu bisa mengulang tantangan atau bermain mini game.</p>')+'</div>'+
-  '<div class="card"><h3>🌤️ Cek emosi hari ini</h3><p>Bagaimana perasaanmu saat ini? Catatan ini membantu melihat pola emosimu dari waktu ke waktu.</p><div class="mood-row">'+
-  [["😖","Berat",1],["😕","Kurang baik",2],["😐","Biasa",3],["🙂","Baik",4],["😄","Sangat baik",5]].map(m=>'<button class="mood-btn '+(todayMood&&todayMood.value===m[2]?"sel":"")+'" onclick="setMood('+m[2]+')">'+m[0]+" "+m[1]+'</button>').join("")+
+  '<div class="card"><h3>Tantangan berikutnya</h3>'+(nextCh?'<p><b style="color:var(--text)">Level '+(nextCh.li+1)+' · '+esc(LEVELS[nextCh.li].name)+'</b><br>'+esc(LEVELS[nextCh.li].challenges[nextCh.ci][0])+'</p><button class="btn small" style="margin-top:14px" onclick="playChallenge('+nextCh.li+','+nextCh.ci+')">Mainkan Sekarang</button>':'<p>Semua tantangan campaign selesai. Luar biasa, bentengmu utuh. Kamu bisa mengulang tantangan atau bermain mini game.</p>')+'</div>'+
+  '<div class="card"><h3>Cek emosi hari ini</h3><p>Bagaimana perasaanmu saat ini? Catatan ini membantu melihat pola emosimu dari waktu ke waktu.</p><div class="mood-row">'+
+  [["1","Berat",1],["2","Kurang baik",2],["3","Biasa",3],["4","Baik",4],["5","Sangat baik",5]].map(m=>'<button class="mood-btn '+(todayMood&&todayMood.value===m[2]?"sel":"")+'" onclick="setMood('+m[2]+')">'+m[0]+". "+m[1]+'</button>').join("")+
   '</div>'+(todayMood?'<p style="margin-top:10px;font-size:.88rem">Tercatat hari ini. Kamu boleh mengubahnya kapan pun.</p>':"")+'</div>'+
   '</div>'+
   '<div class="grid c3" style="margin-top:16px">'+
-  '<div class="card"><h3>🗓️ Daily Quest</h3><p>'+qDone+' dari '+quests.length+' misi selesai hari ini.</p><button class="btn small ghost" style="margin-top:12px" onclick="go(\'quest\')">Lihat Misi</button></div>'+
-  '<div class="card"><h3>🌬️ Mindfulness Room</h3><p>Sesi pernapasan terpandu untuk menenangkan sistem sarafmu.</p><button class="btn small ghost" style="margin-top:12px" onclick="go(\'mindful\')">Masuk Ruangan</button></div>'+
-  '<div class="card"><h3>📓 CBT Journal</h3><p>'+S.journal.length+' entri tersimpan. Urai satu pikiran yang mengganggu hari ini.</p><button class="btn small ghost" style="margin-top:12px" onclick="go(\'journal\')">Buka Jurnal</button></div>'+
+  '<div class="card"><h3>Daily Quest</h3><p>'+qDone+' dari '+quests.length+' misi selesai hari ini.</p><button class="btn small ghost" style="margin-top:12px" onclick="go(\'quest\')">Lihat Misi</button></div>'+
+  '<div class="card"><h3>Mindfulness Room</h3><p>Sesi pernapasan terpandu untuk menenangkan sistem sarafmu.</p><button class="btn small ghost" style="margin-top:12px" onclick="go(\'mindful\')">Masuk Ruangan</button></div>'+
+  '<div class="card"><h3>CBT Journal</h3><p>'+S.journal.length+' entri tersimpan. Urai satu pikiran yang mengganggu hari ini.</p><button class="btn small ghost" style="margin-top:12px" onclick="go(\'journal\')">Buka Jurnal</button></div>'+
   '</div>'+footerNote();
 };
 function setMood(v){
@@ -400,12 +400,12 @@ VIEWS.campaign=function(){
   view.innerHTML='<div class="page-head"><h2>Level & Campaign</h2><p>Delapan level, masing-masing 5 tantangan. Selesaikan minimal 3 tantangan di satu level untuk membuka level berikutnya. Mengulang tantangan yang sudah selesai tetap boleh untuk belajar, tanpa XP tambahan.</p></div>'+
   '<div class="grid c2">'+LEVELS.map((L,i)=>{
     const d=levelDone(S,i),un=levelUnlocked(i);
-    return '<div class="card level-card '+(un?"":"locked")+'"><div class="level-num">'+(un?(i+1):"🔒")+'</div>'+
-    '<h3>Level '+(i+1)+' · '+esc(L.name)+'</h3><p><b style="color:var(--purple2)">'+esc(L.sub)+'</b></p><p style="margin-top:6px">'+esc(L.desc)+'</p>'+
+    return '<div class="card level-card '+(un?"":"locked")+'"><div class="level-num">'+(i+1)+'</div>'+
+    '<h3>Level '+(i+1)+' · '+esc(L.name)+'</h3><p><b style="color:var(--blue-soft)">'+esc(L.sub)+'</b></p><p style="margin-top:6px">'+esc(L.desc)+'</p>'+
     '<div class="bar"><i style="width:'+(d*20)+'%"></i></div><p style="margin-top:8px;font-size:.88rem">'+d+' dari 5 tantangan selesai'+(un?"":" · Terkunci: selesaikan minimal 3 tantangan Level "+i+" dulu")+'</p>'+
     '<div class="challenge-list">'+L.challenges.map((ch,j)=>{
       const done=S.done[i+"-"+j];
-      return '<button class="challenge-item" '+(un?'onclick="playChallenge('+i+','+j+')"':"disabled")+'><span>'+esc(ch[0])+'</span><span class="st '+(done?"done-mark":"")+'">'+(done?"✓ Selesai":"▶ Main")+'</span></button>';
+      return '<button class="challenge-item" '+(un?'onclick="playChallenge('+i+','+j+')"':"disabled")+'><span>'+esc(ch[0])+'</span><span class="st '+(done?"done-mark":"")+'">'+(done?"Selesai":"Main")+'</span></button>';
     }).join("")+'</div></div>';
   }).join("")+'</div>'+footerNote();
 };
@@ -419,7 +419,7 @@ function playChallenge(li,ci){
   '<div class="card"><div class="scenario">'+esc(ch[1])+'</div>'+
   '<div class="options" id="opts">'+ch[2].map((o,k)=>'<button class="option" onclick="answerChallenge('+k+')">'+esc(o)+'</button>').join("")+'</div>'+
   '<div class="feedback" id="fb"></div>'+
-  '<div class="btn-row" style="margin-top:20px"><button class="btn ghost small" onclick="go(\'campaign\')">← Kembali ke Campaign</button><span id="nextBtn"></span></div>'+
+  '<div class="btn-row" style="margin-top:20px"><button class="btn ghost small" onclick="go(\'campaign\')">Kembali ke Campaign</button><span id="nextBtn"></span></div>'+
   '</div>'+footerNote();
 }
 function answerChallenge(k){
@@ -433,13 +433,13 @@ function answerChallenge(k){
     const first=!S.done[li+"-"+ci];
     if(first){S.done[li+"-"+ci]=true;award(20,5,"Tantangan selesai: "+ch[0])}
     fb.className="feedback show good";
-    fb.innerHTML="<b>✓ Tepat.</b> "+esc(ch[4])+(first?' <span class="reward">+20 XP · +5 koin</span>':"");
+    fb.innerHTML="<b>Tepat.</b> "+esc(ch[4])+(first?' <span class="reward">+20 XP · +5 koin</span>':"");
     const nx=nextChallenge();
-    document.getElementById("nextBtn").innerHTML=nx?'<button class="btn small" onclick="playChallenge('+nx.li+','+nx.ci+')">Tantangan Berikutnya →</button>':'<button class="btn small" onclick="go(\'achieve\')">Lihat Achievement</button>';
+    document.getElementById("nextBtn").innerHTML=nx?'<button class="btn small" onclick="playChallenge('+nx.li+','+nx.ci+')">Tantangan Berikutnya</button>':'<button class="btn small" onclick="go(\'achieve\')">Lihat Achievement</button>';
     if(first&&levelDone(S,li)===3&&li<7)toast("Level "+(li+2)+" terbuka: "+LEVELS[li+1].name);
   }else{
     fb.className="feedback show learn";
-    fb.innerHTML="<b>Belum tepat, dan itu wajar.</b> Pilihan yang ditandai hijau adalah yang paling sehat. "+esc(ch[4])+'<div style="margin-top:12px"><button class="btn small" onclick="playChallenge('+li+','+ci+')">Coba Lagi</button></div>';
+    fb.innerHTML="<b>Belum tepat, dan itu wajar.</b> Pilihan yang ditandai biru terang adalah yang paling sehat. "+esc(ch[4])+'<div style="margin-top:12px"><button class="btn small" onclick="playChallenge('+li+','+ci+')">Coba Lagi</button></div>';
   }
 }
 /* ================= MINI GAMES ================= */
@@ -501,7 +501,7 @@ function renderRound(){
   view.innerHTML='<div class="page-head"><span class="tag">'+g.icon+' '+esc(g.name)+'</span><h2 style="margin-top:12px">Soal '+(idx+1)+' dari '+items.length+'</h2><p>Skor sementara: '+score+' benar</p><div class="bar" style="max-width:420px"><i style="width:'+(idx/items.length*100)+'%"></i></div></div>'+
   '<div class="card"><div class="scenario">'+esc(it[0])+'</div>'+optsHtml+
   '<div class="feedback" id="fb"></div>'+
-  '<div class="btn-row" style="margin-top:20px"><button class="btn ghost small" onclick="go(\'games\')">← Keluar</button><span id="nextBtn"></span></div></div>'+footerNote();
+  '<div class="btn-row" style="margin-top:20px"><button class="btn ghost small" onclick="go(\'games\')">Keluar</button><span id="nextBtn"></span></div></div>'+footerNote();
 }
 function answerRound(pos){
   if(!session||session.answered)return;session.answered=true;
@@ -517,25 +517,25 @@ function answerRound(pos){
     session.score++;S.stats.correct++;
     const xp=grantGameXp(g.id);
     fb.className="feedback show good";
-    fb.innerHTML="<b>✓ Benar.</b> "+esc(explain)+(xp?' <span class="reward">+5 XP · +1 koin</span>':' <span style="color:var(--muted)">(Batas XP game ini hari ini tercapai, tetap bagus untuk latihan.)</span>');
+    fb.innerHTML="<b>Benar.</b> "+esc(explain)+(xp?' <span class="reward">+5 XP · +1 koin</span>':' <span style="color:var(--muted)">(Batas XP game ini hari ini tercapai, tetap bagus untuk latihan.)</span>');
   }else{
     fb.className="feedback show learn";
     fb.innerHTML="<b>Belum tepat, tetap belajar.</b> "+esc(explain);
     save();
   }
-  document.getElementById("nextBtn").innerHTML='<button class="btn small" onclick="session.idx++;renderRound()">'+(idx+1>=items.length?"Lihat Hasil":"Soal Berikutnya")+' →</button>';
+  document.getElementById("nextBtn").innerHTML='<button class="btn small" onclick="session.idx++;renderRound()">'+(idx+1>=items.length?"Lihat Hasil":"Soal Berikutnya")+'</button>';
 }
 /* ---- Silence Challenge ---- */
 let silenceState=null;
 function silenceView(g){
   silenceState={total:180,left:180,running:false,urges:0,done:false};
-  view.innerHTML='<div class="page-head"><span class="tag">🤫 The Silence Challenge</span><h2 style="margin-top:12px">Tahan diri dari memeriksa ponsel</h2><p>Bayangkan ada pesan penting yang belum dibalas. Selama timer berjalan, jangan periksa ponselmu. Setiap kali dorongan memeriksa muncul, tekan tombol dorongan sebagai gantinya. Menyadari dorongan tanpa menaatinya adalah latihannya.</p></div>'+
+  view.innerHTML='<div class="page-head"><span class="tag">The Silence Challenge</span><h2 style="margin-top:12px">Tahan diri dari memeriksa ponsel</h2><p>Bayangkan ada pesan penting yang belum dibalas. Selama timer berjalan, jangan periksa ponselmu. Setiap kali dorongan memeriksa muncul, tekan tombol dorongan sebagai gantinya. Menyadari dorongan tanpa menaatinya adalah latihannya.</p></div>'+
   '<div class="card"><label for="silDur">Durasi latihan</label><select id="silDur" onchange="setSilenceDur(this.value)"><option value="60">1 menit, pemanasan</option><option value="180" selected>3 menit, standar</option><option value="300">5 menit, tantangan</option></select>'+
   '<div class="timer-big" id="silTimer" style="margin:26px 0 6px">03:00</div>'+
   '<p style="text-align:center;color:var(--muted)" id="silMsg">Siap mulai. Letakkan ponselmu, atau tahan dirimu untuk tidak membuka aplikasi chat.</p>'+
   '<div class="bar" style="max-width:480px;margin:18px auto"><i id="silBar" style="width:0%"></i></div>'+
   '<div class="btn-row" style="justify-content:center;margin-top:10px"><button class="btn" id="silStart" onclick="toggleSilence()">Mulai</button>'+
-  '<button class="btn ghost" onclick="silenceUrge()">😬 Dorongan memeriksa muncul (<span id="urgeCount">0</span>)</button>'+
+  '<button class="btn ghost" onclick="silenceUrge()">Dorongan memeriksa muncul (<span id="urgeCount">0</span>)</button>'+
   '<button class="btn ghost" onclick="go(\'games\')">Keluar</button></div>'+
   '<div class="feedback" id="fb"></div></div>'+footerNote();
 }
@@ -566,16 +566,16 @@ function finishSilence(){
   S.stats.silence++;S.stats.games++;
   const xp=grantGameXp("silence");if(!xp){touchStreak();save();renderHud()}
   addHistory("Silence Challenge selesai, "+silenceState.urges+" dorongan dilewati");save();
-  document.getElementById("silStart").textContent="Selesai ✓";document.getElementById("silStart").disabled=true;
+  document.getElementById("silStart").textContent="Selesai";document.getElementById("silStart").disabled=true;
   const fb=document.getElementById("fb");fb.className="feedback show good";
-  fb.innerHTML="<b>✓ Kamu berhasil menunggu.</b> Dorongan memeriksa muncul "+silenceState.urges+" kali dan semuanya kamu lewati. Pesan yang belum dibalas bukan keadaan darurat, dan ketenanganmu tidak harus menunggu balasan siapa pun."+(xp?' <span class="reward">+5 XP · +1 koin</span>':"")+
+  fb.innerHTML="<b> Kamu berhasil menunggu.</b> Dorongan memeriksa muncul "+silenceState.urges+" kali dan semuanya kamu lewati. Pesan yang belum dibalas bukan keadaan darurat, dan ketenanganmu tidak harus menunggu balasan siapa pun."+(xp?' <span class="reward">+5 XP · +1 koin</span>':"")+
   '<div class="btn-row" style="margin-top:14px"><button class="btn small" onclick="playGame(\'silence\')">Ulangi</button><button class="btn small ghost" onclick="go(\'games\')">Semua Mini Game</button></div>';
 }
 /* ---- Breathing ---- */
 let breathState=null;
 function breathingView(g,backTo){
   breathState={total:60,left:60,running:false,done:false,phaseT:0,backTo:backTo||"games"};
-  view.innerHTML='<div class="page-head"><span class="tag">🌬️ Mindfulness Breathing</span><h2 style="margin-top:12px">Ikuti lingkaran napas</h2><p>Tarik napas 4 hitungan saat lingkaran membesar, tahan 4 hitungan, lalu hembuskan perlahan 6 hitungan saat lingkaran mengecil. Hembusan yang lebih panjang membantu tubuh masuk mode tenang.</p></div>'+
+  view.innerHTML='<div class="page-head"><span class="tag">Mindfulness Breathing</span><h2 style="margin-top:12px">Ikuti lingkaran napas</h2><p>Tarik napas 4 hitungan saat lingkaran membesar, tahan 4 hitungan, lalu hembuskan perlahan 6 hitungan saat lingkaran mengecil. Hembusan yang lebih panjang membantu tubuh masuk mode tenang.</p></div>'+
   '<div class="card breath-wrap"><label for="brDur" style="text-align:left">Durasi sesi</label><select id="brDur" onchange="setBreathDur(this.value)"><option value="30">30 detik, jeda cepat</option><option value="60" selected>1 menit</option><option value="180">3 menit</option><option value="300">5 menit, mendalam</option></select>'+
   '<div class="breath-circle" id="breathCircle">Siap</div>'+
   '<div class="timer-big" id="brTimer">01:00</div>'+
@@ -606,20 +606,20 @@ function finishBreathing(){
   S.stats.breathing++;S.stats.games++;
   const xp=grantGameXp("breathing");if(!xp){touchStreak();save();renderHud()}
   addHistory("Sesi pernapasan mindfulness selesai");save();
-  document.getElementById("brStart").textContent="Selesai ✓";document.getElementById("brStart").disabled=true;
+  document.getElementById("brStart").textContent="Selesai";document.getElementById("brStart").disabled=true;
   document.getElementById("brMsg").textContent="Perhatikan bagaimana tubuhmu terasa sekarang dibanding sebelum mulai.";
   const fb=document.getElementById("fb");fb.className="feedback show good";
-  fb.innerHTML="<b>✓ Sesi selesai.</b> Kamu baru saja melatih perhatian penuh pada napas. Keterampilan ini bisa dipakai sebelum rapat, saat cemas, atau sebelum membalas pesan yang memancing emosi."+(xp?' <span class="reward">+5 XP · +1 koin</span>':"")+
+  fb.innerHTML="<b> Sesi selesai.</b> Kamu baru saja melatih perhatian penuh pada napas. Keterampilan ini bisa dipakai sebelum rapat, saat cemas, atau sebelum membalas pesan yang memancing emosi."+(xp?' <span class="reward">+5 XP · +1 koin</span>':"")+
   '<div class="btn-row" style="margin-top:14px"><button class="btn small" onclick="breathingView(null,\''+breathState.backTo+'\')">Sesi Lagi</button><button class="btn small ghost" onclick="go(\'dashboard\')">Ke Dashboard</button></div>';
 }
 VIEWS.mindful=function(){
   page="mindful";renderNav();
   view.innerHTML='<div class="page-head"><h2>Mindfulness Room</h2><p>Ruang tenang untuk melatih perhatian penuh. Pilih latihan yang kamu butuhkan saat ini.</p></div>'+
   '<div class="grid c2">'+
-  '<div class="card"><h3>🌬️ Pernapasan Terpandu</h3><p>Pola 4-4-6 dengan lingkaran visual. Cocok saat cemas, kesal, atau sebelum tidur.</p><button class="btn small" style="margin-top:14px" onclick="breathingView(null,\'mindful\')">Mulai Bernapas</button></div>'+
-  '<div class="card"><h3>🧘 Pemindaian Tubuh 5-4-3-2-1</h3><p>Teknik grounding: sebutkan dalam hati 5 hal yang kamu lihat, 4 yang bisa disentuh, 3 yang terdengar, 2 yang tercium, 1 yang terasa di lidah. Tekan tombol tiap tahap selesai.</p><div id="groundBox" style="margin-top:14px"></div></div>'+
+  '<div class="card"><h3>Pernapasan Terpandu</h3><p>Pola 4-4-6 dengan lingkaran visual. Cocok saat cemas, kesal, atau sebelum tidur.</p><button class="btn small" style="margin-top:14px" onclick="breathingView(null,\'mindful\')">Mulai Bernapas</button></div>'+
+  '<div class="card"><h3>Pemindaian Tubuh 5-4-3-2-1</h3><p>Teknik grounding: sebutkan dalam hati 5 hal yang kamu lihat, 4 yang bisa disentuh, 3 yang terdengar, 2 yang tercium, 1 yang terasa di lidah. Tekan tombol tiap tahap selesai.</p><div id="groundBox" style="margin-top:14px"></div></div>'+
   '</div>'+
-  '<div class="card" style="margin-top:16px"><h3>🌿 Pengingat lembut</h3><p>Mindfulness bukan mengosongkan pikiran. Pikiran akan tetap datang; latihanmu adalah menyadarinya dan kembali ke napas tanpa menghakimi diri. Setiap kali kamu kembali, itu satu repetisi yang berhasil.</p></div>'+footerNote();
+  '<div class="card" style="margin-top:16px"><h3>Pengingat lembut</h3><p>Mindfulness bukan mengosongkan pikiran. Pikiran akan tetap datang; latihanmu adalah menyadarinya dan kembali ke napas tanpa menghakimi diri. Setiap kali kamu kembali, itu satu repetisi yang berhasil.</p></div>'+footerNote();
   groundStep=5;renderGround();
 };
 let groundStep=5;
@@ -627,14 +627,14 @@ function renderGround(){
   const box=document.getElementById("groundBox");if(!box)return;
   const labels={5:"5 hal yang kamu lihat",4:"4 hal yang bisa kamu sentuh",3:"3 suara yang kamu dengar",2:"2 aroma yang kamu cium",1:"1 rasa di lidahmu"};
   if(groundStep===0){
-    box.innerHTML='<div class="feedback show good"><b>✓ Grounding selesai.</b> Kamu kembali ke saat ini. Perhatikan napasmu beberapa saat sebelum melanjutkan aktivitas.</div><button class="btn small ghost" style="margin-top:12px" onclick="groundStep=5;renderGround()">Ulangi</button>';
+    box.innerHTML='<div class="feedback show good"><b> Grounding selesai.</b> Kamu kembali ke saat ini. Perhatikan napasmu beberapa saat sebelum melanjutkan aktivitas.</div><button class="btn small ghost" style="margin-top:12px" onclick="groundStep=5;renderGround()">Ulangi</button>';
     return;
   }
   box.innerHTML='<div class="scenario" style="text-align:center;font-size:1.15rem"><b>'+labels[groundStep]+'</b></div><button class="btn small" style="margin-top:12px" onclick="groundStep--;if(groundStep===0){S.stats.games++;touchStreak();addHistory(\'Latihan grounding 5-4-3-2-1 selesai\');save();renderHud()}renderGround()">Sudah, Lanjut</button>';
 }
 /* ---- Negative Visualization ---- */
 function visualView(g){
-  view.innerHTML='<div class="page-head"><span class="tag">🔭 Negative Visualization</span><h2 style="margin-top:12px">Hadapi kemungkinan buruk dengan terukur</h2><p>Teknik Stoik ini bukan untuk menakut-nakuti diri. Kamu membayangkan skenario buruk sebentar, menilai peluangnya secara jujur, lalu menyiapkan cara menghadapinya. Hasilnya biasanya rasa lebih siap dan lebih bersyukur.</p></div>'+
+  view.innerHTML='<div class="page-head"><span class="tag">Negative Visualization</span><h2 style="margin-top:12px">Hadapi kemungkinan buruk dengan terukur</h2><p>Teknik Stoik ini bukan untuk menakut-nakuti diri. Kamu membayangkan skenario buruk sebentar, menilai peluangnya secara jujur, lalu menyiapkan cara menghadapinya. Hasilnya biasanya rasa lebih siap dan lebih bersyukur.</p></div>'+
   '<div class="card">'+
   '<label for="nvWorry">Hal yang sedang kamu khawatirkan</label><input id="nvWorry" placeholder="Contoh: presentasi besok berjalan buruk">'+
   '<label for="nvWorst">Skenario terburuk yang realistis</label><textarea id="nvWorst" rows="2" placeholder="Contoh: aku gugup, ada pertanyaan yang tidak bisa kujawab"></textarea>'+
@@ -655,7 +655,7 @@ function finishVisual(){
   const xp=grantGameXp("visual");if(!xp){touchStreak();save();renderHud()}
   addHistory("Negative Visualization: "+worry.slice(0,60));save();
   fb.className="feedback show good";
-  fb.innerHTML="<b>✓ Latihan selesai.</b> Kamu menilai peluang terburuk "+chance+"%, dan kamu sudah punya rencana menghadapinya: \""+esc(cope)+"\". Skenario paling mungkin menurutmu sendiri: \""+esc(likely)+"\". Ketakutan menyusut saat diberi bentuk yang jelas dan rencana yang nyata."+(xp?' <span class="reward">+5 XP · +1 koin</span>':"")+
+  fb.innerHTML="<b> Latihan selesai.</b> Kamu menilai peluang terburuk "+chance+"%, dan kamu sudah punya rencana menghadapinya: \""+esc(cope)+"\". Skenario paling mungkin menurutmu sendiri: \""+esc(likely)+"\". Ketakutan menyusut saat diberi bentuk yang jelas dan rencana yang nyata."+(xp?' <span class="reward">+5 XP · +1 koin</span>':"")+
   '<div class="btn-row" style="margin-top:14px"><button class="btn small" onclick="playGame(\'visual\')">Latihan Lain</button><button class="btn small ghost" onclick="go(\'games\')">Semua Mini Game</button></div>';
 }
 /* ================= DAILY QUEST ================= */
@@ -674,8 +674,8 @@ VIEWS.quest=function(){
   '<div class="card" style="margin-bottom:16px"><div class="stat-num">'+doneN+' / '+quests.length+'</div><div class="stat-lab">Misi selesai hari ini · streak latihan '+S.streak.count+' hari</div><div class="bar"><i style="width:'+(doneN/quests.length*100)+'%"></i></div></div>'+
   '<div class="grid">'+quests.map(q=>{
     const done=S.daily.done[q.id],skip=S.daily.skipped[q.id];
-    return '<div class="card quest-item"><div><h3>'+(done?"✅ ":skip?"⏭️ ":"🎯 ")+esc(q.title)+'</h3><p>'+esc(q.desc)+'</p>'+
-    (done?'<span class="tag green" style="margin-top:10px">Selesai · +15 XP · +3 koin</span>':skip?'<span class="tag amber" style="margin-top:10px">Dilewati hari ini, tanpa hukuman</span>':"")+
+    return '<div class="card quest-item"><div><h3>'+(done?"Selesai: ":skip?"Dilewati: ":"Misi: ")+esc(q.title)+'</h3><p>'+esc(q.desc)+'</p>'+
+    (done?'<span class="tag ok" style="margin-top:10px">Selesai · +15 XP · +3 koin</span>':skip?'<span class="tag muted-tag" style="margin-top:10px">Dilewati hari ini, tanpa hukuman</span>':"")+
     '</div>'+(!done&&!skip?'<div class="acts"><button class="btn small" onclick="completeQuest(\''+q.id+'\')">Selesai</button><button class="btn small ghost" onclick="skipQuest(\''+q.id+'\')">Lewati</button></div>':"")+
     '</div>';
   }).join("")+'</div>'+
@@ -697,7 +697,7 @@ function skipQuest(id){
 /* ================= CBT JOURNAL ================= */
 VIEWS.journal=function(){
   view.innerHTML='<div class="page-head"><h2>CBT Journal</h2><p>Urai satu pikiran negatif dengan langkah CBT dasar: kenali pemicu, uji buktinya, lalu susun tafsiran yang lebih realistis. Jurnal ini hanya tersimpan di browsermu dan tidak memberi diagnosis apa pun.</p></div>'+
-  '<div class="card"><h3>✍️ Entri baru</h3>'+
+  '<div class="card"><h3>Entri baru</h3>'+
   '<label for="jTrigger">Pemicu, apa yang terjadi?</label><input id="jTrigger" placeholder="Contoh: teman tidak membalas chat seharian">'+
   '<label for="jThought">Pikiran negatif yang muncul</label><textarea id="jThought" rows="2" placeholder="Contoh: dia pasti sudah tidak peduli padaku"></textarea>'+
   '<div class="grid c2"><div><label for="jEmotion">Emosi utama</label><select id="jEmotion"><option>Cemas</option><option>Sedih</option><option>Marah</option><option>Kecewa</option><option>Malu</option><option>Takut</option><option>Lainnya</option></select></div>'+
@@ -714,7 +714,7 @@ VIEWS.journal=function(){
   (S.journal.length?'<div class="grid">'+S.journal.map((e,i)=>
     '<div class="journal-item"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+esc(e.thought)+'</b><span style="color:var(--muted);font-size:.85rem">'+esc(e.date)+'</span></div>'+
     '<p><b>Pemicu:</b> '+esc(e.trigger)+'</p>'+
-    '<p><b>Emosi:</b> '+esc(e.emotion)+' · intensitas '+e.intensity+' → '+e.after+' dari 10 · <b>Distorsi:</b> '+esc(e.distortion)+'</p>'+
+    '<p><b>Emosi:</b> '+esc(e.emotion)+' · intensitas '+e.intensity+' menjadi '+e.after+' dari 10 · <b>Distorsi:</b> '+esc(e.distortion)+'</p>'+
     (e.forEvidence?'<p><b>Bukti mendukung:</b> '+esc(e.forEvidence)+'</p>':"")+
     (e.against?'<p><b>Bukti menentang:</b> '+esc(e.against)+'</p>':"")+
     '<p><b>Tafsiran realistis:</b> '+esc(e.alt)+'</p>'+
@@ -748,7 +748,7 @@ VIEWS.achieve=function(){
   view.innerHTML='<div class="page-head"><h2>Achievement</h2><p>'+unlocked.length+' dari '+ACHIEVEMENTS.length+' badge terbuka. Badge terbuka dari progres nyata, bukan dari klik berulang.</p></div>'+
   '<div class="badge-grid">'+ACHIEVEMENTS.map(a=>{
     const un=a.test(S);
-    return '<div class="card badge-card '+(un?"unlocked":"")+'"><div class="ic">'+a.icon+'</div><h3 style="margin-top:10px">'+esc(a.name)+'</h3><p>'+esc(a.desc)+'</p><span class="tag '+(un?"green":"")+'" style="margin-top:12px">'+(un?"✓ Terbuka":"Terkunci")+'</span></div>';
+    return '<div class="card badge-card '+(un?"unlocked":"")+'"><div class="ic">'+a.icon+'</div><h3 style="margin-top:10px">'+esc(a.name)+'</h3><p>'+esc(a.desc)+'</p><span class="tag '+(un?"ok":"")+'" style="margin-top:12px">'+(un?"Terbuka":"Terkunci")+'</span></div>';
   }).join("")+'</div>'+footerNote();
 };
 VIEWS.stats=function(){
@@ -762,19 +762,19 @@ VIEWS.stats=function(){
   '<div class="card"><div class="stat-num">Lv '+c.lv+'</div><div class="stat-lab">'+TITLES[c.lv-1]+' · '+S.xp+' XP</div><div class="bar"><i style="width:'+c.pct+'%"></i></div></div>'+
   '<div class="card"><div class="stat-num">'+done+'/40</div><div class="stat-lab">Tantangan campaign selesai ('+Math.round(done/40*100)+'%)</div><div class="bar"><i style="width:'+(done/40*100)+'%"></i></div></div>'+
   '<div class="card"><div class="stat-num">'+acc+'%</div><div class="stat-lab">Akurasi mini game ('+S.stats.correct+' benar dari '+S.stats.answered+' soal)</div></div>'+
-  '<div class="card"><div class="stat-num">🔥 '+S.streak.count+'</div><div class="stat-lab">Hari beruntun · 🪙 '+S.coins+' koin</div></div>'+
+  '<div class="card"><div class="stat-num">Streak '+S.streak.count+'</div><div class="stat-lab">Hari beruntun, koin terkumpul '+S.coins+'</div></div>'+
   '</div>'+
   '<div class="grid c2" style="margin-top:16px">'+
-  '<div class="card"><h3>📊 Perkembangan emosi</h3>'+
+  '<div class="card"><h3>Perkembangan emosi</h3>'+
   '<p>Rata-rata cek emosi: <b style="color:var(--text)">'+moodAvg+' dari 5</b> ('+S.mood.length+' hari tercatat)</p>'+
   '<p style="margin-top:8px">Intensitas emosi di jurnal: rata-rata <b style="color:var(--text)">'+intBefore+'</b> sebelum menulis menjadi <b style="color:var(--text)">'+intAfter+'</b> sesudahnya ('+S.journal.length+' entri)</p>'+
   '<p style="margin-top:8px">Sesi pernapasan selesai: '+S.stats.breathing+' · Silence Challenge: '+S.stats.silence+' · Daily Quest: '+S.stats.quests+' · Mini game dimainkan: '+S.stats.games+' kali</p></div>'+
-  '<div class="card"><h3>🗺️ Progres per level</h3>'+LEVELS.map((L,i)=>{
+  '<div class="card"><h3>Progres per level</h3>'+LEVELS.map((L,i)=>{
     const d=levelDone(S,i);
     return '<p style="margin-top:9px;font-size:.92rem">Level '+(i+1)+' '+esc(L.name)+' <span style="float:right">'+d+'/5</span></p><div class="bar"><i style="width:'+(d*20)+'%"></i></div>';
   }).join("")+'</div>'+
   '</div>'+
-  '<div class="card" style="margin-top:16px"><h3>🕘 Riwayat latihan</h3>'+
+  '<div class="card" style="margin-top:16px"><h3>Riwayat latihan</h3>'+
   (S.history.length?S.history.slice(0,25).map(h=>'<div class="history-item"><span>'+esc(h.text)+'</span><span class="when">'+esc(h.at.slice(0,10))+'</span></div>').join("")
    :'<p>Belum ada riwayat. Selesaikan satu tantangan untuk memulai.</p>')+
   '</div>'+footerNote();
@@ -782,14 +782,14 @@ VIEWS.stats=function(){
 /* ================= SETTINGS ================= */
 VIEWS.settings=function(){
   view.innerHTML='<div class="page-head"><h2>Pengaturan</h2><p>Atur pengalamanmu dan kelola data progres yang tersimpan di browser ini.</p></div>'+
-  '<div class="card"><h3>🎛️ Tampilan</h3>'+
+  '<div class="card"><h3>Tampilan</h3>'+
   '<label style="display:flex;gap:10px;align-items:center;color:var(--text);font-size:.98rem"><input type="checkbox" id="setMotion" style="width:auto" '+(S.settings.reduceMotion?"checked":"")+' onchange="S.settings.reduceMotion=this.checked;save();toast(\'Pengaturan disimpan.\')"> Kurangi animasi lingkaran napas</label>'+
   '<p style="margin-top:8px">Tema gelap midnight blue adalah tampilan utama Mental Fortress.</p></div>'+
-  '<div class="card" style="margin-top:16px"><h3>💾 Cadangan progres</h3><p>Ekspor progresmu ke berkas, atau impor kembali di browser lain. Berkas berisi XP, koin, tantangan selesai, jurnal, dan statistik.</p>'+
+  '<div class="card" style="margin-top:16px"><h3>Cadangan progres</h3><p>Ekspor progresmu ke berkas, atau impor kembali di browser lain. Berkas berisi XP, koin, tantangan selesai, jurnal, dan statistik.</p>'+
   '<div class="btn-row" style="margin-top:16px"><button class="btn small" onclick="exportProgress()">Ekspor Progres</button>'+
   '<label class="btn small ghost" style="margin:0;cursor:pointer">Impor Progres<input type="file" accept=".json,application/json" style="display:none" onchange="importProgress(this)"></label></div>'+
   '<div class="feedback" id="fb"></div></div>'+
-  '<div class="card" style="margin-top:16px"><h3>⚠️ Zona berbahaya</h3><p>Menghapus seluruh progres, jurnal, dan statistik dari browser ini. Tindakan ini tidak bisa dibatalkan.</p>'+
+  '<div class="card" style="margin-top:16px"><h3>Zona berbahaya</h3><p>Menghapus seluruh progres, jurnal, dan statistik dari browser ini. Tindakan ini tidak bisa dibatalkan.</p>'+
   '<button class="btn small danger" style="margin-top:14px" onclick="confirmReset()">Reset Semua Progres</button></div>'+
   '<div class="notice" style="margin-top:16px">Mental Fortress adalah latihan edukasi, bukan pengganti terapi atau diagnosis. Bila kamu berada dalam krisis atau ingin menyakiti diri, hubungi layanan darurat 112 atau tenaga profesional terdekat.</div>'+
   footerNote();
